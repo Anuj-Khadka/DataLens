@@ -27,7 +27,7 @@ export const CATALOG: ModuleMeta[] = [
     summary: 'When one extreme value makes an average stop describing the typical case.',
     difficulty: 'beginner',
     estimatedMinutes: 6,
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 'd3',
