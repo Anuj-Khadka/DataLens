@@ -1,5 +1,6 @@
 import type { InteractionComponent } from '../content/types';
 import AverageTrap from './detective/AverageTrap';
+import MisleadingGraphs from './detective/MisleadingGraphs';
 import CoinExperiment from './statplay/CoinExperiment';
 import HiddenVariable from './causation/HiddenVariable';
 
@@ -10,6 +11,7 @@ import HiddenVariable from './causation/HiddenVariable';
  */
 export const interactions: Record<string, InteractionComponent> = {
   'average-trap': AverageTrap,
+  'misleading-graphs': MisleadingGraphs,
   'coin-experiment': CoinExperiment,
   'hidden-variable': HiddenVariable,
 };

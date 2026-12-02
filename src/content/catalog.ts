@@ -16,7 +16,7 @@ export const CATALOG: ModuleMeta[] = [
     summary: 'Truncated axes, stretched scales and dual axes that exaggerate a difference.',
     difficulty: 'beginner',
     estimatedMinutes: 7,
-    status: 'planned',
+    status: 'available',
   },
   {
     id: 'd2',
