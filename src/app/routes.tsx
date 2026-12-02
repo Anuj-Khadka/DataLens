@@ -4,6 +4,7 @@ import LabIndex from '../pages/LabIndex';
 import ModulePage from '../pages/ModulePage';
 import Placeholder from '../pages/Placeholder';
 import Glossary from '../pages/Glossary';
+import About from '../pages/About';
 import NotFound from '../pages/NotFound';
 
 export default function AppRoutes() {
@@ -35,16 +36,7 @@ export default function AppRoutes() {
         }
       />
       <Route path="/glossary" element={<Glossary />} />
-      <Route
-        path="/about"
-        element={
-          <Placeholder
-            eyebrow="About"
-            title="About & methodology"
-            description="The mission, how the data is sourced and labeled, the limitations of each model, and project credits. Coming soon."
-          />
-        }
-      />
+      <Route path="/about" element={<About />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
