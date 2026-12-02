@@ -137,7 +137,11 @@ export default function ModuleShell({
             />
           )}
           <Takeaway>{module.takeaway}</Takeaway>
-          <RelatedLinks relatedModuleIds={module.relatedModuleIds} modelNote={module.modelNote} />
+          <RelatedLinks
+            relatedModuleIds={module.relatedModuleIds}
+            applyPrompt={module.applyPrompt}
+            modelNote={module.modelNote}
+          />
         </aside>
       </Container>
     </article>

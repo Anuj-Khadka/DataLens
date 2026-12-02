@@ -1,5 +1,6 @@
 import type { InteractionComponent } from '../content/types';
 import AverageTrap from './detective/AverageTrap';
+import CoinExperiment from './statplay/CoinExperiment';
 
 /**
  * Maps a module's `interactionId` to its interactive component. Interactions
@@ -8,6 +9,7 @@ import AverageTrap from './detective/AverageTrap';
  */
 export const interactions: Record<string, InteractionComponent> = {
   'average-trap': AverageTrap,
+  'coin-experiment': CoinExperiment,
 };
 
 export function getInteraction(interactionId: string): InteractionComponent | undefined {

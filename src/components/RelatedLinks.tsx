@@ -8,9 +8,11 @@ import { ENVIRONMENTS } from '../content/environments';
  */
 export default function RelatedLinks({
   relatedModuleIds,
+  applyPrompt,
   modelNote,
 }: {
   relatedModuleIds: string[];
+  applyPrompt?: string;
   modelNote?: string;
 }) {
   const related = relatedModuleIds.map((id) => metaForId(id)).filter((m) => m !== undefined);
@@ -18,6 +20,7 @@ export default function RelatedLinks({
   return (
     <section className="border-2 border-ink bg-card p-6">
       <div className="eyebrow mb-2.5">06 · Apply — related exhibits</div>
+      {applyPrompt && <p className="mb-3 text-[15px] leading-relaxed">{applyPrompt}</p>}
       <ul className="m-0 list-none p-0">
         {related.map((m, i) => (
           <li key={m.id}>

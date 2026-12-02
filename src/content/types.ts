@@ -54,6 +54,8 @@ export interface LearningModule {
   questions: Question[];
   takeaway: string;
   dataOrigin: DataOrigin;
+  /** Optional Apply prompt (step 6): a new scenario to reason about. */
+  applyPrompt?: string;
   /** Short model/data note shown under the Apply block. */
   modelNote?: string;
   sources: SourceRef[];

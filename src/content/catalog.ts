@@ -49,8 +49,8 @@ export const CATALOG: ModuleMeta[] = [
     title: 'The Coin Experiment',
     summary: 'Probability versus observed frequency, and why sample size matters.',
     difficulty: 'beginner',
-    estimatedMinutes: 7,
-    status: 'planned',
+    estimatedMinutes: 8,
+    status: 'available',
   },
   {
     id: 's2',
