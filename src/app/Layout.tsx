@@ -1,5 +1,29 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import Container from '../components/Container';
+
+function Logo() {
+  return (
+    <Link to="/" className="flex items-center gap-2.5 text-ink no-underline">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <circle cx="14" cy="14" r="11" fill="none" stroke="#14161A" strokeWidth="3" />
+        <line x1="22" y1="22" x2="31" y2="31" stroke="#14161A" strokeWidth="4" strokeLinecap="round" />
+        <rect x="8" y="14" width="3" height="5" fill="#F2A900" />
+        <rect x="12.5" y="10" width="3" height="9" fill="#1F5BD8" />
+        <rect x="17" y="7" width="3" height="12" fill="#0F7A4E" />
+      </svg>
+      <span className="text-2xl font-extrabold tracking-tight">DataLens</span>
+    </Link>
+  );
+}
+
+const NAV = [
+  { to: '/detective', label: 'Data Detective' },
+  { to: '/statplay', label: 'StatPlay' },
+  { to: '/causation', label: 'Causation Lab' },
+  { to: '/datajam', label: 'DataJam' },
+  { to: '/glossary', label: 'Glossary' },
+];
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
@@ -12,39 +36,42 @@ export default function Layout({ children }: { children: ReactNode }) {
       </a>
 
       <header className="border-b-2 border-ink bg-card">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-          <Link to="/" className="headline text-2xl text-ink no-underline">
-            DataLens
-          </Link>
-          <nav aria-label="Primary" className="eyebrow flex gap-5">
-            <Link to="/detective" className="text-ink no-underline hover:underline">
-              Detective
-            </Link>
-            <Link to="/statplay" className="text-ink no-underline hover:underline">
-              StatPlay
-            </Link>
-            <Link to="/causation" className="text-ink no-underline hover:underline">
-              Causation
-            </Link>
-            <Link to="/datajam" className="text-ink no-underline hover:underline">
-              DataJam
-            </Link>
+        <Container className="flex flex-wrap items-center gap-x-6 gap-y-3 py-4">
+          <Logo />
+          <nav aria-label="Primary" className="flex flex-1 flex-wrap gap-1">
+            {NAV.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="px-3.5 py-2.5 text-[15px] font-semibold text-ink no-underline hover:text-statplay"
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
-        </div>
+          <Link
+            to="/modules/average-trap"
+            className="bg-ink px-5 py-3 text-[15px] font-bold text-paper no-underline"
+          >
+            Start an investigation →
+          </Link>
+        </Container>
       </header>
 
-      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-5 py-10">
+      <main id="main" className="flex-1">
         {children}
       </main>
 
-      <footer className="border-t-2 border-ink bg-ink text-paper">
-        <div className="mx-auto max-w-6xl px-5 py-6">
-          <p className="eyebrow text-paper">See beyond the numbers</p>
-          <p className="mt-2 max-w-prose text-sm text-paper/80">
-            A free, client-side data-literacy lab. No accounts, no trackers. All data is
-            labeled by origin.
-          </p>
-        </div>
+      <footer className="border-t-2 border-ink bg-card">
+        <Container className="flex flex-wrap justify-between gap-4 py-8 text-sm">
+          <span className="font-bold">DataLens · An open-source DataJam project</span>
+          <span className="font-mono">
+            Synthetic data is always labeled · No trackers · No accounts
+          </span>
+          <span>
+            <Link to="/glossary">Glossary</Link> · <Link to="/about">About &amp; methodology</Link>
+          </span>
+        </Container>
       </footer>
     </div>
   );

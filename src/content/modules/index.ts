@@ -1,0 +1,12 @@
+import type { LearningModule } from '../types';
+
+/**
+ * Full module content, keyed by slug. Entries are added as each module is
+ * authored (step 4 onward). Until a slug appears here, its page shows an
+ * "exhibit being built" state driven by the catalog metadata.
+ */
+export const MODULES: Record<string, LearningModule> = {};
+
+export function getModule(slug: string): LearningModule | undefined {
+  return MODULES[slug];
+}
