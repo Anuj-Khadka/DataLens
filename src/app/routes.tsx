@@ -3,6 +3,7 @@ import Home from '../pages/Home';
 import LabIndex from '../pages/LabIndex';
 import ModulePage from '../pages/ModulePage';
 import Placeholder from '../pages/Placeholder';
+import Glossary from '../pages/Glossary';
 import NotFound from '../pages/NotFound';
 
 export default function AppRoutes() {
@@ -33,16 +34,7 @@ export default function AppRoutes() {
           />
         }
       />
-      <Route
-        path="/glossary"
-        element={
-          <Placeholder
-            eyebrow="Reference"
-            title="Glossary"
-            description="Plain-language definitions of every statistical term used across the exhibits, each linking back to where it appears. Coming soon."
-          />
-        }
-      />
+      <Route path="/glossary" element={<Glossary />} />
       <Route
         path="/about"
         element={
