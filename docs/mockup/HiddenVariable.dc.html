@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C1 — The Hidden Variable</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F2}
+a{color:#14161A}a:hover{color:#0F7A4E}
+.mono{font-family:'JetBrains Mono',monospace}
+.cond{font-stretch:72%}
+</style>
+</helmet>
+<div style="font-family: 'Archivo', sans-serif; color: #14161A; background: #F5F5F2; min-height: 100vh">
+
+<header style="border-bottom: 2px solid #14161A; background: #FFFFFF">
+<nav style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="Main.dc.html" style="font-size: 22px; font-weight: 800; text-decoration: none">DataLens</a>
+<span class="mono" style="font-size: 13px">/ <a href="Main.dc.html">Causation Lab</a> / C1</span>
+<span style="flex: 1"></span>
+<button onClick="{{reset}}" style="min-height: 44px; padding: 0 16px; border: 2px solid #14161A; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">↺ Reset model</button>
+</nav>
+</header>
+
+<section style="background: #0F7A4E; color: #FFFFFF; border-bottom: 2px solid #14161A">
+<div style="max-width: 1280px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end">
+<div style="flex: 1 1 520px">
+<div style="display: flex; gap: 10px; align-items: center; margin-bottom: 14px">
+<span class="mono" style="background: #FFFFFF; color: #0F7A4E; padding: 6px 10px; font-weight: 600; font-size: 14px">C1</span>
+<span class="mono" style="font-size: 13px; font-weight: 600">CAUSATION LAB · BEGINNER · 7 MIN · ILLUSTRATIVE MODEL</span>
+</div>
+<h1 class="cond" style="margin: 0; font-size: 84px; line-height: 0.9; font-weight: 900; text-transform: uppercase">The Hidden Variable</h1>
+</div>
+<p style="flex: 1 1 360px; margin: 0; font-size: 18px; line-height: 1.5"><strong>You'll learn:</strong> how a third factor can make two unrelated things rise and fall together.</p>
+</div>
+</section>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 72px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+
+<article style="background: #FFFFFF; border: 2px solid #14161A; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 300px; padding: 28px; border-right: 2px solid #14161A">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 10px">01 · THE HEADLINE</div>
+<h2 class="cond" style="margin: 0 0 12px; font-size: 44px; line-height: 0.95; font-weight: 900; text-transform: uppercase">Ice cream linked to drownings</h2>
+<p style="margin: 0 0 16px; font-size: 16px; line-height: 1.5">“Months with more ice cream sales see more drownings,” a report finds. Should towns start limiting ice cream?</p>
+<div class="mono" style="display: inline-block; border: 2px solid #14161A; padding: 8px 12px; font-size: 15px; font-weight: 600">Correlation r = {{r}}</div>
+</div>
+<div style="flex: 1 1 340px; padding: 20px 24px">
+<svg viewBox="0 0 420 260" style="width: 100%; height: auto; display: block" role="img" aria-label="Scatterplot: ice cream sales and drownings rise together across twelve months">
+<line x1="40" y1="220" x2="400" y2="220" stroke="#14161A" stroke-width="2"></line>
+<line x1="40" y1="20" x2="40" y2="220" stroke="#14161A" stroke-width="2"></line>
+<text x="220" y="250" text-anchor="middle" font-family="JetBrains Mono" font-size="12">ice cream sales →</text>
+<text x="14" y="120" text-anchor="middle" font-family="JetBrains Mono" font-size="12" transform="rotate(-90 14 120)">drownings →</text>
+<sc-for list="{{points}}" as="pt" hint-placeholder-count="12">
+<circle cx="{{pt.x}}" cy="{{pt.y}}" r="9" fill="{{pt.fill}}" stroke="#14161A" stroke-width="2"></circle>
+</sc-for>
+</svg>
+<sc-if value="{{revealed}}" hint-placeholder-val="{{ false }}">
+<div class="mono" style="display: flex; gap: 14px; align-items: center; font-size: 12px; margin-top: 6px"><span>Colored by temperature:</span><span style="display: inline-block; width: 14px; height: 14px; background: #BFD8F2; border: 2px solid #14161A"></span>cold<span style="display: inline-block; width: 14px; height: 14px; background: #F2A900; border: 2px solid #14161A"></span>hot</div>
+</sc-if>
+</div>
+</article>
+
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 28px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 8px">02 · PREDICT</div>
+<h2 style="margin: 0 0 18px; font-size: 26px; font-weight: 800">If a town banned ice cream, what would happen to drownings?</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px">
+<sc-for list="{{predictions}}" as="p" hint-placeholder-count="3">
+<button onClick="{{p.pick}}" style="min-height: 56px; border: 2px solid #14161A; background: {{p.bg}}; color: {{p.fg}}; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{p.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 22px">
+<div>
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 8px">03 · EXPERIMENT — draw the story</div>
+<h2 style="margin: 0; font-size: 26px; font-weight: 800">What's really connected to what?</h2>
+</div>
+<button onClick="{{reveal}}" style="min-height: 52px; padding: 0 20px; border: 2px solid #14161A; background: {{revealBg}}; color: {{revealFg}}; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">{{revealLabel}}</button>
+</div>
+
+<div style="position: relative; height: 280px; background: #F5F5F2; border: 2px solid #14161A">
+<svg viewBox="0 0 800 280" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+<line x1="200" y1="220" x2="600" y2="220" stroke="#14161A" stroke-width="3" stroke-dasharray="{{dash}}" opacity="{{directOpacity}}"></line>
+<line x1="400" y1="70" x2="200" y2="200" stroke="#0F7A4E" stroke-width="4" opacity="{{hiddenOpacity}}"></line>
+<line x1="400" y1="70" x2="520" y2="150" stroke="#0F7A4E" stroke-width="4" opacity="{{hiddenOpacity}}"></line>
+<line x1="540" y1="160" x2="600" y2="200" stroke="#0F7A4E" stroke-width="4" opacity="{{hiddenOpacity}}"></line>
+</svg>
+<div style="position: absolute; left: 25%; top: 220px; transform: translate(-50%,-50%); background: #FFFFFF; border: 2px solid #14161A; padding: 12px 16px; font-weight: 800; white-space: nowrap">Ice cream sales</div>
+<div style="position: absolute; left: 75%; top: 220px; transform: translate(-50%,-50%); background: #FFFFFF; border: 2px solid #14161A; padding: 12px 16px; font-weight: 800; white-space: nowrap">Drownings</div>
+<div class="mono" style="position: absolute; left: 50%; top: 236px; transform: translateX(-50%); font-size: 13px; font-weight: 600; background: #F5F5F2; padding: 2px 6px">{{directLabel}}</div>
+<sc-if value="{{revealed}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; top: 56px; transform: translate(-50%,-50%); background: #F2A900; border: 3px solid #14161A; padding: 14px 20px; font-weight: 900; font-size: 18px; white-space: nowrap">HOT WEATHER</div>
+<div style="position: absolute; left: 66%; top: 150px; transform: translate(-50%,-50%); background: #FFFFFF; border: 2px solid #0F7A4E; padding: 8px 12px; font-weight: 700; font-size: 14px; white-space: nowrap">More swimming</div>
+</sc-if>
+</div>
+
+<div style="margin-top: 24px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 10px">INTERVENE ON THE MODEL</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px">
+<button onClick="{{toggleBan}}" aria-pressed="{{banOn}}" style="min-height: 52px; padding: 0 18px; border: 2px solid #14161A; background: {{banBg}}; color: {{banFg}}; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer">{{banLabel}}</button>
+<button onClick="{{toggleGuard}}" aria-pressed="{{guardOn}}" style="min-height: 52px; padding: 0 18px; border: 2px solid #14161A; background: {{guardBg}}; color: {{guardFg}}; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer">{{guardLabel}}</button>
+</div>
+<div style="display: flex; gap: 6px; align-items: flex-end; height: 170px; border-bottom: 2px solid #14161A">
+<sc-for list="{{months}}" as="m" hint-placeholder-count="12">
+<div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 4px">
+<span class="mono" style="font-size: 11px">{{m.d}}</span>
+<div style="width: 100%; height: {{m.h}}%; background: #0F7A4E; border: 2px solid #14161A; box-sizing: border-box; transition: height 0.4s"></div>
+</div>
+</sc-for>
+</div>
+<div class="mono" style="display: flex; gap: 6px; font-size: 11px; margin-top: 6px"><sc-for list="{{months}}" as="m" hint-placeholder-count="12"><span style="flex: 1; text-align: center">{{m.n}}</span></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border: 2px solid #14161A; margin-top: 18px">
+<div style="padding: 16px; border-right: 2px solid #14161A"><div class="mono" style="font-size: 12px; font-weight: 600">DROWNINGS / YEAR</div><div class="cond" style="font-size: 40px; font-weight: 900">{{total}}</div></div>
+<div style="padding: 16px; border-right: 2px solid #14161A"><div class="mono" style="font-size: 12px; font-weight: 600">CHANGE VS. NO ACTION</div><div class="cond" style="font-size: 40px; font-weight: 900">{{change}}</div></div>
+<div style="padding: 16px"><div class="mono" style="font-size: 12px; font-weight: 600">ICE CREAM SOLD</div><div class="cond" style="font-size: 40px; font-weight: 900">{{iceLabel}}</div></div>
+</div>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.5; padding: 14px 16px; border: 2px dashed #14161A; background: #DDF1E7">{{interveneNote}}</p>
+</div>
+</section>
+</div>
+
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 24px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 8px">05 · UNDERSTAND — your verdict</div>
+<h2 style="margin: 0 0 16px; font-size: 22px; font-weight: 800; line-height: 1.25">What can we conclude from the correlation?</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{verdicts}}" as="v" hint-placeholder-count="3">
+<button onClick="{{v.pick}}" style="text-align: left; min-height: 52px; padding: 12px 14px; border: 2px solid #14161A; background: {{v.bg}}; color: #14161A; font: inherit; font-size: 15px; line-height: 1.35; cursor: pointer"><span class="mono" style="font-weight: 600">{{v.key}}</span>  {{v.text}}</button>
+</sc-for>
+</div>
+<sc-if value="{{answered}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 16px; padding: 16px; border: 2px solid #14161A; background: {{fbBg}}"><div style="font-weight: 800; margin-bottom: 6px">{{fbTitle}}</div><p style="margin: 0; font-size: 15px; line-height: 1.5">{{fbText}}</p></div>
+</sc-if>
+</section>
+<section style="background: #14161A; color: #FFFFFF; border: 2px solid #14161A; padding: 24px">
+<div class="mono" style="font-size: 12px; font-weight: 600; color: #7FD3A8; margin-bottom: 10px">TAKEAWAY</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.4; font-weight: 700">When two things move together, look for a third thing that could be moving both.</p>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 24px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 10px">06 · APPLY</div>
+<p style="margin: 0 0 12px; font-size: 15px; line-height: 1.5">Cities with more fire stations report more fires. What hidden variable might explain it?</p>
+<a href="Main.dc.html" style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #14161A; text-decoration: none; font-weight: 700"><span><span class="mono" style="color: #0F7A4E">C2</span>  Simpson's Paradox</span><span>→</span></a>
+<a href="Main.dc.html" style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #14161A; text-decoration: none; font-weight: 700"><span><span class="mono" style="color: #0F7A4E">C3</span>  Design Your Own Experiment</span><span>→</span></a>
+<p class="mono" style="margin: 12px 0 0; font-size: 12px; line-height: 1.6">Model note: a constructed illustration. In this model temperature drives both variables and ice cream has no effect on drownings. These are not real drowning statistics.</p>
+</section>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { revealed: false, ban: false, guard: false, pred: null, ans: null }; }
+  renderVals() {
+    const s = this.state;
+    const T = [30, 34, 45, 56, 66, 76, 84, 82, 72, 60, 47, 36];
+    const n1 = [3, -4, 2, -2, 5, -3, 4, -5, 1, 3, -2, 0], n2 = [0, 1, -1, 1, -1, 2, -1, 1, 0, -1, 1, 0];
+    const ice = T.map((t, i) => 20 + 1.6 * (t - 30) + n1[i]);
+    const drown = T.map((t, i) => Math.max(0, Math.round(2 + 0.22 * (t - 30) + n2[i])));
+    const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
+    const mi = mean(ice), md = mean(drown);
+    let sxy = 0, sxx = 0, syy = 0;
+    ice.forEach((v, i) => { sxy += (v - mi) * (drown[i] - md); sxx += (v - mi) ** 2; syy += (drown[i] - md) ** 2; });
+    const r = (sxy / Math.sqrt(sxx * syy)).toFixed(2);
+    const actual = drown.map((d, i) => (s.guard && T[i] > 65 ? Math.round(d * 0.5) : d));
+    const base = drown.reduce((a, b) => a + b, 0), tot = actual.reduce((a, b) => a + b, 0);
+    const maxD = Math.max(...drown);
+    const names = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+    const pv = [['Drownings would fall', 'fall'], ['Nothing would change', 'same'], ['Can’t tell from this', 'unsure']];
+    const vs = [['A', 'Ice cream causes drowning.', 'no1'], ['B', 'The two are associated, but the data alone can’t show that one causes the other.', 'yes'], ['C', 'There is no relationship at all.', 'no2']];
+    const fb = {
+      yes: ['That’s the careful answer.', 'The association is real (r = ' + r + '), but in this model hot weather drives both. Only an intervention, or a study that accounts for temperature, could test a causal claim.'],
+      no1: ['The data can’t show that.', 'Try the ban in the model: ice cream drops to zero, drownings don’t move. A correlation alone can’t tell you which way, or whether, cause runs.'],
+      no2: ['There is a relationship.', 'They really do move together, with r = ' + r + '. The question is why. Reveal the hidden variable.']
+    };
+    const on = (b) => (b ? ['#14161A', '#FFFFFF'] : ['#FFFFFF', '#14161A']);
+    return {
+      r, revealed: s.revealed,
+      points: ice.map((v, i) => ({ x: Math.round(60 + ((v - 10) / 100) * 320), y: Math.round(205 - (drown[i] / 14) * 180), fill: s.revealed ? (T[i] > 60 ? '#F2A900' : '#BFD8F2') : '#FFFFFF' })),
+      predictions: pv.map(([label, id]) => ({ label, bg: s.pred === id ? '#14161A' : '#FFFFFF', fg: s.pred === id ? '#FFFFFF' : '#14161A', pick: () => this.setState({ pred: id }) })),
+      reveal: () => this.setState({ revealed: !s.revealed }),
+      revealLabel: s.revealed ? 'Hide hidden variable' : 'Reveal the hidden variable',
+      revealBg: s.revealed ? '#FFFFFF' : '#F2A900', revealFg: '#14161A',
+      dash: s.revealed ? '10 10' : '0', directOpacity: s.revealed ? 0.35 : 1, hiddenOpacity: s.revealed ? 1 : 0,
+      directLabel: s.revealed ? 'no direct effect' : 'moves together?',
+      toggleBan: () => this.setState({ ban: !s.ban }), banOn: s.ban ? 'true' : 'false',
+      banLabel: s.ban ? '✓ Ice cream banned' : 'Ban ice cream', banBg: on(s.ban)[0], banFg: on(s.ban)[1],
+      toggleGuard: () => this.setState({ guard: !s.guard }), guardOn: s.guard ? 'true' : 'false',
+      guardLabel: s.guard ? '✓ Summer lifeguards added' : 'Add summer lifeguards', guardBg: on(s.guard)[0], guardFg: on(s.guard)[1],
+      months: actual.map((d, i) => ({ d, n: names[i], h: Math.max(3, Math.round((d / maxD) * 85)) })),
+      total: tot, change: tot === base ? '0' : '−' + Math.round((1 - tot / base) * 100) + '%',
+      iceLabel: s.ban ? '0' : Math.round(ice.reduce((a, b) => a + b, 0)) + 'k',
+      interveneNote: s.ban && !s.guard ? 'Ice cream sales fell to zero. Drownings didn’t change at all, because in this model ice cream was never the cause.'
+        : s.guard ? 'Lifeguards act on the real path (hot weather → swimming → drowning), so summer drownings fall.'
+        : 'Pick an intervention. Changing the true cause changes the outcome; changing a bystander doesn’t.',
+      verdicts: vs.map(([key, text, id]) => ({ key, text, bg: s.ans === id ? (id === 'yes' ? '#D6F0E3' : '#FFE1D6') : '#FFFFFF', pick: () => this.setState({ ans: id }) })),
+      answered: !!s.ans, fbBg: s.ans === 'yes' ? '#D6F0E3' : '#FFF4D6',
+      fbTitle: s.ans ? fb[s.ans][0] : '', fbText: s.ans ? fb[s.ans][1] : '',
+      reset: () => this.setState({ revealed: false, ban: false, guard: false, pred: null, ans: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

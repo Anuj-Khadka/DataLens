@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DataJam Research Companion</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F2}
+a{color:#14161A}a:hover{color:#1F5BD8}
+.mono{font-family:'JetBrains Mono',monospace}
+.cond{font-stretch:72%}
+input[type=checkbox]{width:22px;height:22px;accent-color:#14161A;flex:none;margin:2px 0 0}
+</style>
+</helmet>
+<div style="font-family: 'Archivo', sans-serif; color: #14161A; background: #F5F5F2; min-height: 100vh">
+
+<header style="border-bottom: 2px solid #14161A; background: #FFFFFF">
+<nav style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="Main.dc.html" style="font-size: 22px; font-weight: 800; text-decoration: none">DataLens</a>
+<span class="mono" style="font-size: 13px">/ DataJam Research Companion</span>
+</nav>
+</header>
+
+<section style="background: #14161A; color: #FFFFFF; border-bottom: 2px solid #14161A">
+<div style="max-width: 1280px; margin: 0 auto; padding: 48px 32px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end">
+<div style="flex: 1 1 560px">
+<div class="mono" style="font-size: 13px; font-weight: 600; color: #F2A900; margin-bottom: 14px">FOR DATAJAM STUDENTS &amp; MENTORS</div>
+<h1 class="cond" style="margin: 0; font-size: 92px; line-height: 0.9; font-weight: 900; text-transform: uppercase">Where is your<br>project right now?</h1>
+</div>
+<p style="flex: 1 1 340px; margin: 0; font-size: 18px; line-height: 1.5">Pick your stage. We'll show the mistakes teams most often make there and the exhibits that fix them.</p>
+</div>
+</section>
+
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px">
+<div role="tablist" aria-label="Research stage" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border: 2px solid #14161A; border-top: 0; background: #FFFFFF">
+<sc-for list="{{stages}}" as="st" hint-placeholder-count="6">
+<button role="tab" aria-selected="{{st.sel}}" onClick="{{st.pick}}" style="text-align: left; min-height: 96px; padding: 16px 18px; border: 0; border-right: 2px solid #14161A; background: {{st.bg}}; color: {{st.fg}}; font: inherit; cursor: pointer">
+<span class="mono" style="display: block; font-size: 26px; font-weight: 600">{{st.num}}</span>
+<span style="display: block; font-weight: 800; font-size: 16px; margin-top: 6px">{{st.name}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 72px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 28px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 8px">STAGE {{cur.num}}</div>
+<h2 style="margin: 0 0 8px; font-size: 36px; font-weight: 800">{{cur.name}}</h2>
+<p style="margin: 0 0 24px; font-size: 17px; line-height: 1.5">{{cur.blurb}}</p>
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 10px">WATCH OUT FOR</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<sc-for list="{{cur.traps}}" as="t" hint-placeholder-count="3">
+<div style="border: 2px solid #14161A; padding: 16px; background: #F5F5F2"><div style="font-weight: 800; margin-bottom: 6px">{{t.a}}</div><div style="font-size: 15px; line-height: 1.45">{{t.b}}</div></div>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 28px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 14px">EXHIBITS FOR THIS STAGE</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{cur.mods}}" as="m" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; border: 2px solid #14161A; padding: 14px 16px">
+<span class="mono" style="background: {{m.color}}; color: {{m.tagFg}}; padding: 6px 10px; font-weight: 600; font-size: 14px; border: 2px solid #14161A">{{m.id}}</span>
+<div style="flex: 1 1 240px"><div style="font-weight: 800; font-size: 17px">{{m.title}}</div><div style="font-size: 14px">{{m.why}}</div></div>
+<span class="mono" style="font-size: 13px">{{m.min}} min</span>
+<a href="{{m.href}}" style="background: #14161A; color: #FFFFFF; text-decoration: none; padding: 12px 16px; font-weight: 700; font-size: 14px">Open →</a>
+</div>
+</sc-for>
+</div>
+<div class="mono" style="font-size: 12px; font-weight: 600; margin: 24px 0 10px">FROM THE DATAJAM LIBRARY</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{cur.lib}}" as="l" hint-placeholder-count="2">
+<a href="https://thedatajam.org/resources" style="border: 2px solid #14161A; padding: 10px 14px; text-decoration: none; font-weight: 600; font-size: 14px; background: #F5F5F2">{{l}} ↗</a>
+</sc-for>
+</div>
+</section>
+</div>
+
+<aside style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 24px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px">
+<div class="mono" style="font-size: 12px; font-weight: 600">BEFORE YOU SUBMIT</div>
+<div class="mono" style="font-size: 13px; font-weight: 600">{{done}}/8</div>
+</div>
+<div style="height: 10px; border: 2px solid #14161A; margin-bottom: 16px"><div style="height: 100%; width: {{pct}}%; background: #0F7A4E; transition: width 0.3s"></div></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="8">
+<label style="display: flex; gap: 12px; font-size: 15px; line-height: 1.4; cursor: pointer"><input type="checkbox" checked="{{c.on}}" onChange="{{c.toggle}}"><span>{{c.text}}</span></label>
+</sc-for>
+</div>
+<p class="mono" style="margin: 16px 0 0; font-size: 12px">Saved only in this browser. Nothing is sent anywhere.</p>
+</section>
+<section style="background: #F2A900; border: 2px solid #14161A; padding: 24px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 8px">MENTORS</div>
+<p style="margin: 0 0 14px; font-size: 16px; line-height: 1.45; font-weight: 600">Spot a team mixing up correlation and causation? Send them one link. No sign-up needed.</p>
+<div class="mono" style="display: flex; border: 2px solid #14161A; background: #FFFFFF; font-size: 13px">
+<span style="flex: 1; padding: 12px; overflow: hidden; white-space: nowrap">datalens.app/m/hidden-variable</span>
+<button onClick="{{copy}}" style="border: 0; border-left: 2px solid #14161A; background: #14161A; color: #FFFFFF; font: inherit; font-weight: 600; padding: 0 14px; min-height: 44px; cursor: pointer">{{copyLabel}}</button>
+</div>
+</section>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { stage: 4, checks: [false, false, false, false, false, false, false, false], copied: false }; }
+  renderVals() {
+    const D = ['#F2A900', '#14161A'], S = ['#1F5BD8', '#FFFFFF'], C = ['#0F7A4E', '#FFFFFF'];
+    const m = (c, id, title, why, min, href) => ({ color: c[0], tagFg: c[1], id, title, why, min, href });
+    const data = [
+      { name: 'Develop a question', blurb: 'Is your question descriptive, correlational or causal? The answer decides what your data can prove.', traps: [{ a: 'Asking a causal question', b: '“Does X cause Y?” usually needs an experiment, not a public dataset.' }, { a: 'Too broad', b: '“Climate and health” can’t be answered. Narrow it to one measurable outcome.' }, { a: 'No data exists', b: 'Check that the variables you need are really in a dataset before you commit.' }], mods: [m(C, 'C1', 'The Hidden Variable', 'Spot causal language in your question', 7, 'HiddenVariable.dc.html'), m(C, 'C3', 'Design Your Own Experiment', 'See what a causal question demands', 9, 'HiddenVariable.dc.html')], lib: ['Writing an Effective DataJam Research Question', 'Questions & Inspiration Guide'] },
+      { name: 'Understand the data', blurb: 'Who collected it, who is missing, and what does each column actually measure?', traps: [{ a: 'Biased sample', b: 'An online poll only hears from people who chose to answer.' }, { a: 'Missing-value codes', b: 'Values like -9 or 999 quietly wreck averages.' }, { a: 'Unclear definitions', b: '“Household income” may mean different things in different years.' }], mods: [m(D, 'D3', 'The Biased Survey', 'Who your data leaves out', 6, 'AverageTrap.dc.html'), m(S, 'S2', 'Sampling Lab', 'How sample size changes reliability', 8, 'CoinLab.dc.html')], lib: ['Making Sense of Your Dataset', 'Data Cleaning in Excel'] },
+      { name: 'Analyze', blurb: 'Summaries, correlations and regressions. Each one can quietly mislead.', traps: [{ a: 'Mean on skewed data', b: 'One extreme value can drag the average away from the typical case.' }, { a: 'Tiny samples', b: 'Small groups produce big, unreliable swings.' }, { a: 'Outliers drive r', b: 'One point can create or erase a correlation.' }], mods: [m(D, 'D2', 'The Average Trap', 'Mean vs. median with skewed data', 6, 'AverageTrap.dc.html'), m(S, 'S1', 'The Coin Experiment', 'Why small samples bounce around', 8, 'CoinLab.dc.html'), m(S, 'S2', 'Correlation Playground', 'What r does and doesn’t tell you', 8, 'CoinLab.dc.html')], lib: ['Excel: Correlation Matrices', 'Excel: Graphing & P-Values'] },
+      { name: 'Visualize', blurb: 'Your chart should leave the same impression as your numbers.', traps: [{ a: 'Truncated axis', b: 'Small differences look huge when bars don’t start at zero.' }, { a: 'Wrong chart type', b: 'Pie charts with 12 slices hide more than they show.' }, { a: 'Missing labels', b: 'No units, no sample size, no source.' }], mods: [m(D, 'D1', 'Misleading Graphs', 'Axes, scales and visual distortion', 5, 'Main.dc.html'), m(D, 'D8', 'The Cherry Picker', 'Choosing a time window honestly', 6, 'Main.dc.html')], lib: ['Using Tableau', 'Beginners Guide to Seaborn'] },
+      { name: 'Draw conclusions', blurb: 'Say exactly what your evidence supports, and no more.', traps: [{ a: 'Correlation as cause', b: '“X leads to Y” when you only showed they move together.' }, { a: 'Overgeneralizing', b: 'Results from one city don’t automatically apply to the whole country.' }, { a: 'Ignoring a third factor', b: 'Income, age or season might explain both variables.' }], mods: [m(C, 'C1', 'The Hidden Variable', 'Find what else could explain it', 7, 'HiddenVariable.dc.html'), m(C, 'C2', 'Simpson’s Paradox', 'When subgroups flip the result', 8, 'HiddenVariable.dc.html'), m(D, 'D2', 'The Average Trap', 'Is your summary typical?', 6, 'AverageTrap.dc.html')], lib: ['Data Diaries #2: Correlation is NOT Causation', 'Ensure Research Quality Guide'] },
+      { name: 'Present findings', blurb: 'Judges reward honesty about limits as much as bold findings.', traps: [{ a: 'Hiding limitations', b: 'Name what your data can’t show before a judge does.' }, { a: 'Overclaiming', b: '“Proves” is almost never the right word.' }, { a: 'Chart-text mismatch', b: 'Your slide says one thing and the chart shows another.' }], mods: [m(D, 'D1', 'Misleading Graphs', 'Check your own charts', 5, 'Main.dc.html'), m(C, 'C1', 'The Hidden Variable', 'Practice qualified wording', 7, 'HiddenVariable.dc.html')], lib: ['Guide to Giving an Effective DataJam Presentation', 'Making Your DataJam Poster'] }
+    ];
+    const s = this.state, cur = data[s.stage];
+    const checkTexts = ['My question says whether it is descriptive, correlational or causal.', 'I know who collected the data and who might be missing.', 'I checked for missing-value codes and outliers.', 'I reported the median wherever data is skewed.', 'Every chart has labeled axes, units and a source.', 'My y-axes start at zero, or I explain why not.', 'I never say “causes” unless my design supports it.', 'I listed at least two limitations.'];
+    const done = s.checks.filter(Boolean).length;
+    return {
+      stages: data.map((d, i) => ({ num: '0' + (i + 1), name: d.name, sel: i === s.stage ? 'true' : 'false', bg: i === s.stage ? '#14161A' : '#FFFFFF', fg: i === s.stage ? '#FFFFFF' : '#14161A', pick: () => this.setState({ stage: i }) })),
+      cur: Object.assign({ num: '0' + (s.stage + 1) }, cur),
+      checks: checkTexts.map((text, i) => ({ text, on: s.checks[i], toggle: () => { const c = s.checks.slice(); c[i] = !c[i]; this.setState({ checks: c }); } })),
+      done, pct: Math.round((done / 8) * 100),
+      copy: () => this.setState({ copied: true }), copyLabel: s.copied ? 'Copied ✓' : 'Copy'
+    };
+  }
+}
+</script>
+</body>
+</html>

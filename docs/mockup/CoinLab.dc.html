@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>S1 — The Coin Experiment</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F2}
+a{color:#14161A}a:hover{color:#1F5BD8}
+.mono{font-family:'JetBrains Mono',monospace}
+.cond{font-stretch:72%}
+input[type=range]{accent-color:#1F5BD8;width:100%;height:44px}
+</style>
+</helmet>
+<div style="font-family: 'Archivo', sans-serif; color: #14161A; background: #F5F5F2; min-height: 100vh">
+
+<header style="border-bottom: 2px solid #14161A; background: #FFFFFF">
+<nav style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="Main.dc.html" style="font-size: 22px; font-weight: 800; text-decoration: none">DataLens</a>
+<span class="mono" style="font-size: 13px">/ <a href="Main.dc.html">StatPlay</a> / S1</span>
+<span style="flex: 1"></span>
+<button onClick="{{reset}}" style="min-height: 44px; padding: 0 16px; border: 2px solid #14161A; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">↺ Reset lab</button>
+</nav>
+</header>
+
+<section style="background: #1F5BD8; color: #FFFFFF; border-bottom: 2px solid #14161A">
+<div style="max-width: 1280px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end">
+<div style="flex: 1 1 520px">
+<div style="display: flex; gap: 10px; align-items: center; margin-bottom: 14px">
+<span class="mono" style="background: #FFFFFF; color: #1F5BD8; padding: 6px 10px; font-weight: 600; font-size: 14px">S1</span>
+<span class="mono" style="font-size: 13px; font-weight: 600">STATPLAY · BEGINNER · 8 MIN · SIMULATION</span>
+</div>
+<h1 class="cond" style="margin: 0; font-size: 84px; line-height: 0.9; font-weight: 900; text-transform: uppercase">The Coin Experiment</h1>
+</div>
+<p style="flex: 1 1 360px; margin: 0; font-size: 18px; line-height: 1.5"><strong>You'll learn:</strong> why small samples bounce around, and why one surprising result isn't proof of anything.</p>
+</div>
+</section>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 72px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+
+<article style="background: #FFFFFF; border: 2px solid #14161A; padding: 28px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<div style="display: flex; gap: 6px; flex-wrap: wrap" aria-label="Eight heads and two tails">
+<sc-for list="{{claimFlips}}" as="c" hint-placeholder-count="10">
+<span class="mono" style="width: 34px; height: 34px; border-radius: 50%; border: 2px solid #14161A; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; background: {{c.bg}}; color: {{c.fg}}">{{c.t}}</span>
+</sc-for>
+</div>
+<div style="flex: 1 1 280px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 6px">01 · THE CLAIM</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.45"><strong>“8 heads out of 10. This coin is rigged.”</strong> Your friend is sure. Is that enough evidence?</p>
+</div>
+</article>
+
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 28px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 8px">02 · PREDICT</div>
+<h2 style="margin: 0 0 18px; font-size: 26px; font-weight: 800">With a perfectly fair coin, how often would 10 flips give 8 or more heads?</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<sc-for list="{{predictions}}" as="p" hint-placeholder-count="4">
+<button onClick="{{p.pick}}" style="min-height: 56px; border: 2px solid #14161A; background: {{p.bg}}; color: {{p.fg}}; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{p.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 28px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 8px">03 · EXPERIMENT</div>
+<h2 style="margin: 0 0 20px; font-size: 26px; font-weight: 800">Flip it yourself.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; margin-bottom: 20px">
+<div style="flex: 1 1 260px">
+<label for="p" style="font-weight: 700; font-size: 16px">True chance of heads: <span class="mono">{{pLabel}}</span></label>
+<input id="p" type="range" min="10" max="90" step="5" value="{{pVal}}" onChange="{{onP}}">
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button onClick="{{flip10}}" style="min-height: 52px; padding: 0 18px; border: 2px solid #14161A; background: #FFFFFF; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">Flip 10</button>
+<button onClick="{{flip100}}" style="min-height: 52px; padding: 0 18px; border: 2px solid #14161A; background: #FFFFFF; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">Flip 100</button>
+<button onClick="{{flip1000}}" style="min-height: 52px; padding: 0 18px; border: 2px solid #14161A; background: #1F5BD8; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">Flip 1,000</button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 3px; padding: 14px; background: #F5F5F2; border: 2px solid #14161A; min-height: 60px">
+<sc-for list="{{grid}}" as="g" hint-placeholder-count="100">
+<div style="aspect-ratio: 1; background: {{g}}; border: 1px solid #14161A"></div>
+</sc-for>
+</div>
+<p class="mono" style="margin: 8px 0 0; font-size: 12px">{{gridNote}}</p>
+
+<div style="overflow-x: auto; margin-top: 20px">
+<table class="mono" style="width: 100%; border-collapse: collapse; font-size: 14px">
+<thead><tr style="background: #14161A; color: #FFFFFF"><th style="text-align: left; padding: 10px">Run</th><th style="text-align: right; padding: 10px">Flips</th><th style="text-align: right; padding: 10px">Heads</th><th style="text-align: right; padding: 10px">Observed</th><th style="text-align: right; padding: 10px">Off by</th></tr></thead>
+<tbody>
+<sc-for list="{{runs}}" as="r" hint-placeholder-count="3">
+<tr style="border-bottom: 1px solid #14161A"><td style="padding: 10px">#{{r.i}}</td><td style="text-align: right; padding: 10px">{{r.n}}</td><td style="text-align: right; padding: 10px">{{r.h}}</td><td style="text-align: right; padding: 10px">{{r.f}}</td><td style="text-align: right; padding: 10px; font-weight: 600">{{r.d}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{noRuns}}" hint-placeholder-val="{{ false }}"><p style="margin: 12px 0 0; font-size: 15px">No runs yet. Try ten flips a few times, then a thousand.</p></sc-if>
+</div>
+</section>
+
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 28px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 8px">04 · OBSERVE — the big test</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; margin-bottom: 18px">
+<h2 style="margin: 0; font-size: 26px; font-weight: 800; flex: 1 1 360px">Run 500 friends, each flipping a fair coin 10 times.</h2>
+<button onClick="{{runMany}}" style="min-height: 52px; padding: 0 20px; border: 2px solid #14161A; background: #14161A; color: #FFFFFF; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">Run 500 experiments</button>
+</div>
+<div style="display: flex; gap: 6px; align-items: flex-end; height: 200px; border-bottom: 2px solid #14161A">
+<sc-for list="{{hist}}" as="b" hint-placeholder-count="11">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px">
+<span class="mono" style="font-size: 11px">{{b.c}}</span>
+<div style="width: 100%; height: {{b.h}}%; background: {{b.color}}; border: 2px solid #14161A; box-sizing: border-box; transition: height 0.4s"></div>
+</div>
+</sc-for>
+</div>
+<div class="mono" style="display: flex; gap: 6px; font-size: 12px; margin-top: 6px"><sc-for list="{{hist}}" as="b" hint-placeholder-count="11"><span style="flex: 1; text-align: center">{{b.k}}</span></sc-for></div>
+<p class="mono" style="margin: 4px 0 0; font-size: 12px; text-align: center">heads out of 10</p>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.5; padding: 14px 16px; border: 2px dashed #14161A; background: #E3ECFC">{{histNote}}</p>
+</section>
+</div>
+
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 24px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 8px">PREDICTION CHECK</div>
+<p style="margin: 0 0 8px; font-size: 15px">You said: <strong>{{yourPred}}</strong></p>
+<p style="margin: 0; font-size: 15px">Exact answer: <strong>about 5.5%</strong>, roughly 1 in 18 tries.</p>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 24px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 8px">05 · UNDERSTAND</div>
+<p style="margin: 0 0 12px; font-size: 16px; line-height: 1.5">Ten flips is a tiny sample. Lopsided results happen by chance all the time. With 1,000 flips the share of heads settles close to the true chance. No single run is guaranteed, but big samples wander far less.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">Eight heads is <em>possible</em> with a fair coin. It's weak evidence of a rigged one.</p>
+</section>
+<section style="background: #14161A; color: #FFFFFF; border: 2px solid #14161A; padding: 24px">
+<div class="mono" style="font-size: 12px; font-weight: 600; color: #8FB2F5; margin-bottom: 10px">TAKEAWAY</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.4; font-weight: 700">Before you trust a surprising result, ask: how many observations is it based on?</p>
+</section>
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 24px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 10px">06 · APPLY</div>
+<p style="margin: 0 0 12px; font-size: 15px; line-height: 1.5">A new restaurant has a perfect 5.0 rating from 4 reviews. Another has 4.6 from 2,300. Which tells you more?</p>
+<a href="HiddenVariable.dc.html" style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #14161A; text-decoration: none; font-weight: 700"><span><span class="mono" style="color: #1F5BD8">S2</span>  Sampling Lab</span><span>→</span></a>
+<a href="AverageTrap.dc.html" style="display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #14161A; text-decoration: none; font-weight: 700"><span><span class="mono" style="color: #7A4F00">D3</span>  The Biased Survey</span><span>→</span></a>
+<p class="mono" style="margin: 12px 0 0; font-size: 12px; line-height: 1.6">Model note: independent flips from a seeded random generator. Reset to replay the same sequence.</p>
+</section>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1850}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { p: 50, seed: 7, last: [], runs: [], hist: null, pred: null }; }
+  rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  flip(n) {
+    const r = this.rng(this.state.seed), p = this.state.p / 100, out = [];
+    for (let i = 0; i < n; i++) out.push(r() < p ? 1 : 0);
+    const h = out.reduce((a, b) => a + b, 0);
+    const runs = [{ n, h, p }].concat(this.state.runs).slice(0, 6);
+    this.setState({ last: out, runs, seed: this.state.seed + 1 });
+  }
+  renderVals() {
+    const s = this.state, total = s.runs.length;
+    const hist = s.hist || new Array(11).fill(0);
+    const max = Math.max(1, ...hist);
+    const eightPlus = hist[8] + hist[9] + hist[10];
+    const preds = [['Almost never (<1%)', 'never'], ['About 1 in 20', 'one20'], ['About 1 in 4', 'one4'], ['About half', 'half']];
+    const predLabel = (preds.find((x) => x[1] === s.pred) || ['not yet'])[0];
+    return {
+      claimFlips: 'HHTHHHHTHH'.split('').map((t) => ({ t, bg: t === 'H' ? '#1F5BD8' : '#FFFFFF', fg: t === 'H' ? '#FFFFFF' : '#14161A' })),
+      predictions: preds.map(([label, id]) => ({ label, bg: s.pred === id ? '#14161A' : '#FFFFFF', fg: s.pred === id ? '#FFFFFF' : '#14161A', pick: () => this.setState({ pred: id }) })),
+      yourPred: predLabel,
+      pVal: s.p, pLabel: s.p + '%',
+      onP: (e) => this.setState({ p: Number(e.target.value) }),
+      flip10: () => this.flip(10), flip100: () => this.flip(100), flip1000: () => this.flip(1000),
+      grid: s.last.slice(0, 100).map((v) => (v ? '#1F5BD8' : '#FFFFFF')),
+      gridNote: s.last.length ? 'Blue = heads, white = tails. Showing ' + Math.min(100, s.last.length) + ' of ' + s.last.length + ' flips from the latest run.' : 'Your flips will appear here.',
+      runs: s.runs.map((r, i) => ({ i: total - i, n: r.n.toLocaleString('en-US'), h: r.h.toLocaleString('en-US'), f: ((r.h / r.n) * 100).toFixed(1) + '%', d: (Math.abs(r.h / r.n - r.p) * 100).toFixed(1) + ' pts' })),
+      noRuns: total === 0,
+      runMany: () => {
+        const r = this.rng(s.seed + 999), h = new Array(11).fill(0);
+        for (let i = 0; i < 500; i++) { let c = 0; for (let j = 0; j < 10; j++) if (r() < 0.5) c++; h[c]++; }
+        this.setState({ hist: h, seed: s.seed + 1 });
+      },
+      hist: hist.map((c, k) => ({ k, c: s.hist ? c : '', h: s.hist ? Math.round((c / max) * 88) : 4, color: k >= 8 ? '#F2A900' : '#1F5BD8' })),
+      histNote: s.hist
+        ? eightPlus + ' of 500 fair-coin experiments (' + ((eightPlus / 500) * 100).toFixed(1) + '%) produced 8 or more heads. Your friend’s result is unusual, but nowhere near impossible.'
+        : 'Amber bars will show how often a fair coin gives 8, 9 or 10 heads. Run it to find out.',
+      reset: () => this.setState({ p: 50, seed: 7, last: [], runs: [], hist: null, pred: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D2 — The Average Trap</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F5F2}
+a{color:#14161A}a:hover{color:#1F5BD8}
+.mono{font-family:'JetBrains Mono',monospace}
+.cond{font-stretch:72%}
+input[type=range]{accent-color:#14161A;width:100%;height:44px}
+</style>
+</helmet>
+<div style="font-family: 'Archivo', sans-serif; color: #14161A; background: #F5F5F2; min-height: 100vh">
+
+<header style="border-bottom: 2px solid #14161A; background: #FFFFFF">
+<nav style="max-width: 1280px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<a href="Main.dc.html" style="font-size: 22px; font-weight: 800; text-decoration: none">DataLens</a>
+<span class="mono" style="font-size: 13px">/ <a href="Main.dc.html">Data Detective</a> / D2</span>
+<span style="flex: 1"></span>
+<button onClick="{{reset}}" style="min-height: 44px; padding: 0 16px; border: 2px solid #14161A; background: #FFFFFF; font: inherit; font-weight: 700; cursor: pointer">↺ Reset exhibit</button>
+</nav>
+</header>
+
+<section style="background: #F2A900; border-bottom: 2px solid #14161A">
+<div style="max-width: 1280px; margin: 0 auto; padding: 36px 32px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end">
+<div style="flex: 1 1 520px">
+<div style="display: flex; gap: 10px; align-items: center; margin-bottom: 14px">
+<span class="mono" style="background: #14161A; color: #F2A900; padding: 6px 10px; font-weight: 600; font-size: 14px">D2</span>
+<span class="mono" style="font-size: 13px; font-weight: 600">DATA DETECTIVE · BEGINNER · 6 MIN · SYNTHETIC DATA</span>
+</div>
+<h1 class="cond" style="margin: 0; font-size: 84px; line-height: 0.9; font-weight: 900; text-transform: uppercase">The Average Trap</h1>
+</div>
+<p style="flex: 1 1 360px; margin: 0; font-size: 18px; line-height: 1.5"><strong>You'll learn:</strong> when an average describes a group well, and when one extreme value makes it misleading.</p>
+</div>
+</section>
+
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px">
+<ol class="mono" style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; border-left: 2px solid #14161A; border-right: 2px solid #14161A; border-bottom: 2px solid #14161A; background: #FFFFFF; font-size: 13px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
+<li style="flex: 1 1 120px; padding: 12px 14px; border-right: 1px solid #14161A; background: {{s.bg}}; color: {{s.fg}}; font-weight: 600">{{s.label}}</li>
+</sc-for>
+</ol>
+</div>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 72px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+
+<article style="background: #FFFFFF; border: 2px solid #14161A; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 260px; background: #14161A; color: #FFFFFF; padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
+<span class="mono" style="font-size: 12px; color: #F2A900">ADVERTISEMENT · EVIDENCE #1</span>
+<span style="font-size: 18px; font-weight: 700">Westbrook University</span>
+<span class="cond" style="font-size: 64px; font-weight: 900; line-height: 1">$100,000</span>
+<span style="font-size: 17px">average starting salary for our graduates.</span>
+</div>
+<div style="flex: 1 1 300px; padding: 28px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 8px">01 · INVESTIGATE</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.5">The ad is technically true: we have the salaries of all ten graduates, and they really do average $100,000. So what's the catch?</p>
+</div>
+</article>
+
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 28px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 8px">02 · PREDICT — commit before you look</div>
+<h2 style="margin: 0 0 18px; font-size: 26px; font-weight: 800">How many of the 10 graduates earn more than $100,000?</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<sc-for list="{{predictions}}" as="p" hint-placeholder-count="4">
+<button onClick="{{p.pick}}" style="min-height: 56px; border: 2px solid #14161A; background: {{p.bg}}; color: {{p.fg}}; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">{{p.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{predicted}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 16px 0 0; font-size: 16px; padding: 14px 16px; background: #FFF4D6; border-left: 0; border: 2px dashed #14161A">{{predictionFeedback}}</p>
+</sc-if>
+</section>
+
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 28px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 8px">03 · EXPERIMENT</div>
+<h2 style="margin: 0 0 6px; font-size: 26px; font-weight: 800">Drag the top earner. Watch which number moves.</h2>
+<p style="margin: 0 0 22px; font-size: 16px">Each dot is one graduate. Nine are clustered. One is not.</p>
+
+<div style="position: relative; height: 150px; border-bottom: 2px solid #14161A; margin: 0 8px">
+<div style="position: absolute; left: {{meanPct}}%; top: 0; bottom: 0; border-left: 3px solid #F2A900; transition: left 0.2s"></div>
+<div class="mono" style="position: absolute; left: {{meanPct}}%; top: -4px; transform: translateX(6px); background: #F2A900; padding: 3px 7px; font-size: 13px; font-weight: 600; white-space: nowrap; transition: left 0.2s">MEAN {{meanLabel}}</div>
+<div style="position: absolute; left: {{medianPct}}%; top: 0; bottom: 0; border-left: 3px dashed #14161A"></div>
+<div class="mono" style="position: absolute; left: {{medianPct}}%; top: 26px; transform: translateX(6px); background: #14161A; color: #FFFFFF; padding: 3px 7px; font-size: 13px; font-weight: 600; white-space: nowrap">MEDIAN {{medianLabel}}</div>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="10">
+<div title="{{d.label}}" style="position: absolute; left: {{d.left}}%; bottom: {{d.bottom}}px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: {{d.color}}; border: 2px solid #14161A; box-sizing: border-box; transition: left 0.2s"></div>
+</sc-for>
+</div>
+<div class="mono" style="display: flex; justify-content: space-between; font-size: 12px; margin: 6px 8px 24px"><span>$0</span><span>$250k</span><span>$500k</span><span>$750k</span><span>$1M</span></div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+<label for="top" style="flex: 1 1 100%; font-weight: 700; font-size: 16px">Top graduate's salary</label>
+<input id="top" type="range" min="70" max="1000" step="5" value="{{top}}" onChange="{{onSlide}}" style="flex: 1 1 360px">
+<div style="display: flex; align-items: center; gap: 6px">
+<span class="mono" style="font-size: 16px">$</span>
+<input aria-label="Top salary in thousands" type="number" min="70" max="1000" value="{{top}}" onChange="{{onSlide}}" class="mono" style="width: 90px; min-height: 44px; border: 2px solid #14161A; font-size: 16px; padding: 0 8px">
+<span class="mono" style="font-size: 16px">k</span>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; border: 2px solid #14161A; margin-top: 24px">
+<div style="padding: 18px; border-right: 2px solid #14161A; background: #FFF4D6"><div class="mono" style="font-size: 12px; font-weight: 600">04 · OBSERVE — MEAN</div><div class="cond" style="font-size: 44px; font-weight: 900">{{meanLabel}}</div></div>
+<div style="padding: 18px; border-right: 2px solid #14161A"><div class="mono" style="font-size: 12px; font-weight: 600">MEDIAN</div><div class="cond" style="font-size: 44px; font-weight: 900">{{medianLabel}}</div></div>
+<div style="padding: 18px"><div class="mono" style="font-size: 12px; font-weight: 600">EARN MORE THAN THE MEAN</div><div class="cond" style="font-size: 44px; font-weight: 900">{{aboveMean}} of 10</div></div>
+</div>
+<p style="margin: 16px 0 0; font-size: 16px; line-height: 1.5">{{observeNote}}</p>
+</section>
+</div>
+
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 24px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 8px">05 · UNDERSTAND — your verdict</div>
+<h2 style="margin: 0 0 16px; font-size: 22px; font-weight: 800; line-height: 1.25">Which statement best describes the ad?</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{verdicts}}" as="v" hint-placeholder-count="4">
+<button onClick="{{v.pick}}" style="text-align: left; min-height: 52px; padding: 12px 14px; border: 2px solid #14161A; background: {{v.bg}}; color: #14161A; font: inherit; font-size: 15px; line-height: 1.35; cursor: pointer"><span class="mono" style="font-weight: 600">{{v.key}}</span>  {{v.text}}</button>
+</sc-for>
+</div>
+<sc-if value="{{answered}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 16px; padding: 16px; border: 2px solid #14161A; background: {{feedbackBg}}">
+<div style="font-weight: 800; font-size: 16px; margin-bottom: 6px">{{feedbackTitle}}</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5">{{feedbackText}}</p>
+</div>
+</sc-if>
+</section>
+
+<section style="background: #14161A; color: #FFFFFF; border: 2px solid #14161A; padding: 24px">
+<div class="mono" style="font-size: 12px; font-weight: 600; color: #F2A900; margin-bottom: 10px">TAKEAWAY</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.4; font-weight: 700">The mean isn't wrong. It just may not describe the typical person. When data is skewed, ask for the median too.</p>
+</section>
+
+<section style="background: #FFFFFF; border: 2px solid #14161A; padding: 24px">
+<div class="mono" style="font-size: 12px; font-weight: 600; margin-bottom: 10px">06 · APPLY — related exhibits</div>
+<a href="CoinLab.dc.html" style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #14161A; text-decoration: none; font-weight: 700"><span><span class="mono" style="color: #1F5BD8">S3</span>  Distribution &amp; Outliers</span><span>→</span></a>
+<a href="Main.dc.html" style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #14161A; text-decoration: none; font-weight: 700"><span><span class="mono" style="color: #7A4F00">D5</span>  The Successful Investment</span><span>→</span></a>
+<a href="DataJam.dc.html" style="display: flex; justify-content: space-between; padding: 12px 0; text-decoration: none; font-weight: 700"><span><span class="mono">DJ</span>  DataJam stage 03 · Analyze</span><span>→</span></a>
+<p class="mono" style="margin: 16px 0 0; font-size: 12px; line-height: 1.6">Model note: ten fictional salaries ($42k–$65k, plus one adjustable outlier). Not real university data.</p>
+</section>
+</aside>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1750}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { top: 525, pred: null, ans: null }; }
+  renderVals() {
+    const base = [42, 45, 48, 50, 52, 55, 58, 60, 65];
+    const top = this.state.top;
+    const all = base.concat([top]).sort((a, b) => a - b);
+    const mean = all.reduce((a, b) => a + b, 0) / 10;
+    const median = (all[4] + all[5]) / 2;
+    const fmt = (k) => '$' + Math.round(k * 1000).toLocaleString('en-US');
+    const above = all.filter((v) => v > mean).length;
+    const preds = [['6 or more', '6+'], ['About half', 'half'], ['Just 1 or 2', 'few'], ['None', 'none']];
+    const pred = this.state.pred, ans = this.state.ans;
+    const vs = [
+      ['A', 'It’s false advertising: the average is miscalculated.', 'no1'],
+      ['B', 'The average is accurate, but the median better describes a typical graduate.', 'yes'],
+      ['C', 'A typical graduate should expect around $100,000.', 'no2'],
+      ['D', 'Averages are always misleading and should never be used.', 'no3']
+    ];
+    const fb = {
+      yes: ['Exactly right.', 'The math checks out, so it isn’t a lie. But one $525k earner pulls the mean far above where nine of ten graduates sit. The median, $53,500, is the more honest “typical” figure here.'],
+      no1: ['Not quite. Check the math.', 'Add the ten salaries and divide by ten: it really is $100,000. The problem isn’t the arithmetic. Look at how many graduates actually sit near that number.'],
+      no2: ['That’s the trap.', 'Only one graduate earns more than $100k. The other nine earn between $42k and $65k. Drag the slider down and watch what the “average” does.'],
+      no3: ['Too far.', 'Means are useful, especially when data is roughly symmetric. The lesson is to check the shape of the data and report the median alongside the mean when it’s skewed.']
+    };
+    const dotsY = [0, 20, 40, 0, 20, 40, 0, 20, 40, 0];
+    return {
+      top,
+      meanPct: (mean / 1000) * 100, medianPct: (median / 1000) * 100,
+      meanLabel: fmt(mean), medianLabel: fmt(median), aboveMean: above,
+      dots: all.map((v, i) => ({ left: (v / 1000) * 100, bottom: 8 + dotsY[i], color: v === top ? '#F2A900' : '#FFFFFF', label: fmt(v) })),
+      onSlide: (e) => { const n = Math.max(70, Math.min(1000, Number(e.target.value) || 70)); this.setState({ top: n }); },
+      observeNote: top > 200
+        ? 'The mean follows the top earner wherever you drag it. The median barely notices, because it only cares about the middle of the line.'
+        : 'With no extreme earner, mean and median nearly agree. The average now describes the group well.',
+      steps: ['01 Investigate', '02 Predict', '03 Experiment', '04 Observe', '05 Understand', '06 Apply'].map((label, i) => {
+        const cur = ans ? 5 : pred ? 3 : 1;
+        return { label, bg: i < cur ? '#14161A' : '#FFFFFF', fg: i < cur ? '#FFFFFF' : '#14161A' };
+      }),
+      predictions: preds.map(([label, id]) => ({ label, bg: pred === id ? '#14161A' : '#FFFFFF', fg: pred === id ? '#FFFFFF' : '#14161A', pick: () => this.setState({ pred: id }) })),
+      predicted: !!pred,
+      predictionFeedback: pred === 'few' ? 'Good instinct. Only 1 of 10 graduates earns more than $100,000. Now find out why the average is so high.' : 'Surprise: only 1 of 10 graduates earns more than $100,000. Keep going to see how that’s possible.',
+      verdicts: vs.map(([key, text, id]) => ({ key, text, bg: ans === id ? (id === 'yes' ? '#D6F0E3' : '#FFE1D6') : '#FFFFFF', pick: () => this.setState({ ans: id }) })),
+      answered: !!ans,
+      feedbackBg: ans === 'yes' ? '#D6F0E3' : '#FFF4D6',
+      feedbackTitle: ans ? fb[ans][0] : '', feedbackText: ans ? fb[ans][1] : '',
+      reset: () => this.setState({ top: 525, pred: null, ans: null })
+    };
+  }
+}
+</script>
+</body>
+</html>
