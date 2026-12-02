@@ -83,8 +83,8 @@ export const CATALOG: ModuleMeta[] = [
     title: 'The Hidden Variable',
     summary: 'A common cause can make two unrelated things rise and fall together.',
     difficulty: 'beginner',
-    estimatedMinutes: 8,
-    status: 'planned',
+    estimatedMinutes: 7,
+    status: 'available',
   },
   {
     id: 'c2',

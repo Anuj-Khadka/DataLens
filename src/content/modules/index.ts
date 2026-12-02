@@ -1,6 +1,7 @@
 import type { LearningModule } from '../types';
 import { averageTrap } from './average-trap';
 import { coinExperiment } from './coin-experiment';
+import { hiddenVariable } from './hidden-variable';
 
 /**
  * Full module content, keyed by slug. Entries are added as each module is
@@ -10,6 +11,7 @@ import { coinExperiment } from './coin-experiment';
 export const MODULES: Record<string, LearningModule> = {
   [averageTrap.slug]: averageTrap,
   [coinExperiment.slug]: coinExperiment,
+  [hiddenVariable.slug]: hiddenVariable,
 };
 
 export function getModule(slug: string): LearningModule | undefined {
