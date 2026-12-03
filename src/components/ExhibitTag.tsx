@@ -17,7 +17,7 @@ export default function ExhibitTag({
   }
   return (
     <span
-      className={`inline-block border-2 border-ink px-2 py-1 font-mono text-sm font-semibold ${className}`}
+      className={`inline-block rounded-lg border border-line px-2.5 py-1 font-mono text-sm font-semibold ${className}`}
     >
       {tag}
     </span>

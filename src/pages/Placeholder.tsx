@@ -18,7 +18,7 @@ export default function Placeholder({
       <p className="mt-6 max-w-[640px] text-lg leading-relaxed">{description}</p>
       <Link
         to="/"
-        className="mt-8 inline-block border-2 border-ink bg-detective px-5 py-2.5 font-bold text-ink no-underline"
+        className="mt-8 inline-block rounded-full bg-gradient-to-br from-detective to-detective-deep px-5 py-2.5 font-bold text-[#3a1c00] no-underline shadow-soft"
       >
         ← Back home
       </Link>

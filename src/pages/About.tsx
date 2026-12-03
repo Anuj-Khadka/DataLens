@@ -10,7 +10,7 @@ function Section({ label, title, children }: { label: string; title: string; chi
       <h2 id={`about-${label}`} className="mb-4 text-2xl font-extrabold sm:text-3xl">
         {title}
       </h2>
-      <div className="max-w-[720px] text-[15px] leading-relaxed">{children}</div>
+      <div className="max-w-[720px] text-[15px] leading-relaxed text-ink-soft">{children}</div>
     </section>
   );
 }
@@ -28,7 +28,7 @@ const ARC: { step: string; detail: string }[] = [
 export default function About() {
   return (
     <div>
-      <div className="border-b-2 border-ink bg-ink text-paper">
+      <div className="bg-gradient-to-br from-[#201c38] to-[#2d2550] text-paper">
         <Container className="py-12">
           <div className="eyebrow mb-3 text-paper/70">About &amp; methodology</div>
           <h1 className="headline m-0 text-5xl sm:text-7xl">About DataLens</h1>
@@ -79,7 +79,7 @@ export default function About() {
             <ol className="space-y-3">
               {ARC.map((a, i) => (
                 <li key={a.step} className="flex gap-3">
-                  <span className="mt-0.5 shrink-0 border-2 border-ink bg-detective px-2 py-0.5 font-mono text-xs font-semibold">
+                  <span className="mt-0.5 shrink-0 rounded-md bg-gradient-to-br from-detective to-detective-deep px-2 py-0.5 font-mono text-xs font-semibold text-[#3a1c00]">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <span>
@@ -158,13 +158,13 @@ export default function About() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/glossary"
-                className="border-2 border-ink bg-card px-5 py-2.5 font-bold text-ink no-underline"
+                className="rounded-full border border-line bg-card px-5 py-2.5 font-bold text-ink no-underline shadow-soft"
               >
                 Browse the glossary →
               </Link>
               <Link
                 to="/modules/average-trap"
-                className="border-2 border-ink bg-detective px-5 py-2.5 font-bold text-ink no-underline"
+                className="rounded-full bg-gradient-to-br from-detective to-detective-deep px-5 py-2.5 font-bold text-[#3a1c00] no-underline shadow-soft"
               >
                 Start an investigation →
               </Link>

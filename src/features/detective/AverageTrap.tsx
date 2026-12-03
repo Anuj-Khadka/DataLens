@@ -42,7 +42,7 @@ export default function AverageTrap({ onProgress }: InteractionProps) {
       : 'With no extreme earner, the mean and median nearly agree. The average now describes the group well.';
 
   return (
-    <section className="border-2 border-ink bg-card p-7">
+    <section className="panel p-7">
       <div className="eyebrow mb-2">03 · Experiment</div>
       <h2 className="mb-1.5 text-2xl font-extrabold">Drag the top earner. Watch which number moves.</h2>
       <p className="mb-6 text-base">Each dot is one graduate. Nine are clustered. One is not.</p>
@@ -120,14 +120,14 @@ export default function AverageTrap({ onProgress }: InteractionProps) {
 
       {/* 04 Observe */}
       <div
-        className="mt-6 grid border-2 border-ink [grid-template-columns:repeat(auto-fit,minmax(170px,1fr))]"
+        className="mt-6 grid overflow-hidden rounded-xl border border-line [grid-template-columns:repeat(auto-fit,minmax(170px,1fr))]"
         aria-live="polite"
       >
-        <div className="border-r-2 border-ink bg-detective-tint p-[18px]">
+        <div className="border-r border-line bg-detective-tint p-[18px]">
           <div className="eyebrow">04 · Observe — Mean</div>
           <div className="headline text-4xl">{fmtK(meanVal)}</div>
         </div>
-        <div className="border-r-2 border-ink p-[18px]">
+        <div className="border-r border-line p-[18px]">
           <div className="eyebrow">Median</div>
           <div className="headline text-4xl">{fmtK(medianVal)}</div>
         </div>

@@ -28,18 +28,18 @@ export default function LabIndex({ environment }: { environment: Environment }) 
             const inner = (
               <>
                 <div className="mb-3 flex items-center gap-2.5">
-                  <span className={`px-2 py-1 font-mono text-sm font-semibold ${env.chip}`}>
+                  <span className={`rounded-lg px-2 py-1 font-mono text-sm font-semibold ${env.chip}`}>
                     {m.exhibitTag}
                   </span>
-                  <span className="font-mono text-xs font-semibold">{meta}</span>
+                  <span className="font-mono text-xs font-semibold text-ink-soft">{meta}</span>
                 </div>
                 <h2 className="m-0 text-2xl font-extrabold">{m.title}</h2>
-                <p className="mt-2 flex-1 text-[15px] leading-relaxed">{m.summary}</p>
+                <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-soft">{m.summary}</p>
                 <div className="mt-4 font-bold">
                   {m.status === 'available' ? (
-                    <span>Open exhibit →</span>
+                    <span className={env.accentText}>Open exhibit →</span>
                   ) : (
-                    <span className="font-mono text-xs uppercase text-ink/60">In development</span>
+                    <span className="font-mono text-xs uppercase text-ink-soft">In development</span>
                   )}
                 </div>
               </>
@@ -50,12 +50,12 @@ export default function LabIndex({ environment }: { environment: Environment }) 
                 {m.status === 'available' ? (
                   <Link
                     to={`/modules/${m.slug}`}
-                    className="flex flex-1 flex-col border-2 border-ink bg-card p-6 text-ink no-underline"
+                    className="flex flex-1 flex-col rounded-card border border-line bg-card p-6 text-ink no-underline shadow-card transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none"
                   >
                     {inner}
                   </Link>
                 ) : (
-                  <div className="flex flex-1 flex-col border-2 border-dashed border-ink bg-card p-6 text-ink">
+                  <div className="flex flex-1 flex-col rounded-card border border-dashed border-line bg-card/60 p-6 text-ink">
                     {inner}
                   </div>
                 )}

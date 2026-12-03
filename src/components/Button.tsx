@@ -3,9 +3,9 @@ import type { ButtonHTMLAttributes } from 'react';
 type Variant = 'primary' | 'dark' | 'secondary';
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-detective text-ink', // amber fill, ink text
-  dark: 'bg-ink text-paper',
-  secondary: 'bg-card text-ink',
+  primary: 'bg-gradient-to-br from-detective to-detective-deep text-[#3a1c00] shadow-soft',
+  dark: 'bg-ink text-paper shadow-soft',
+  secondary: 'bg-card text-ink border border-line shadow-soft',
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -13,8 +13,8 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 /**
- * A square, bordered action button in the museum-signage style. Always a real
- * <button>; minimum height meets the 44px touch-target rule.
+ * A rounded pill action button. Always a real <button>; minimum height meets the
+ * 44px touch-target rule.
  */
 export default function Button({
   variant = 'secondary',
@@ -25,7 +25,7 @@ export default function Button({
   return (
     <button
       type={type}
-      className={`min-h-[44px] cursor-pointer border-2 border-ink px-4 py-2 font-semibold disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${className}`}
+      className={`min-h-[44px] cursor-pointer rounded-full px-5 py-2.5 font-bold transition-transform active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:transition-none ${VARIANTS[variant]} ${className}`}
       {...props}
     />
   );

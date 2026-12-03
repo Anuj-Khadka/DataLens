@@ -52,7 +52,7 @@ export default function Slider({
         step={step}
         value={value}
         onChange={(e) => handle(e.target.value)}
-        className="h-11 flex-[1_1_320px] accent-ink"
+        className="h-11 flex-[1_1_320px] accent-detective-deep"
       />
       <div className="flex items-center gap-1.5">
         {prefix && <span className="font-mono text-base">{prefix}</span>}
@@ -64,7 +64,7 @@ export default function Slider({
           value={value}
           aria-label={numberAriaLabel ?? label}
           onChange={(e) => handle(e.target.value)}
-          className="min-h-[44px] w-24 border-2 border-ink px-2 font-mono text-base"
+          className="min-h-[44px] w-24 rounded-lg border border-line bg-card px-2 font-mono text-base"
         />
         {suffix && <span className="font-mono text-base">{suffix}</span>}
       </div>

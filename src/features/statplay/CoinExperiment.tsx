@@ -57,7 +57,7 @@ export default function CoinExperiment({ onProgress }: InteractionProps) {
 
   return (
     <>
-      <section className="border-2 border-ink bg-card p-7">
+      <section className="panel p-7">
         <div className="eyebrow mb-2">03 · Experiment</div>
         <h2 className="mb-5 text-2xl font-extrabold">Flip it yourself.</h2>
 
@@ -81,21 +81,21 @@ export default function CoinExperiment({ onProgress }: InteractionProps) {
             <button
               type="button"
               onClick={() => flip(10)}
-              className="min-h-[52px] cursor-pointer border-2 border-ink bg-card px-4 text-base font-extrabold"
+              className="min-h-[52px] cursor-pointer rounded-full border border-line bg-card px-5 text-base font-extrabold shadow-soft"
             >
               Flip 10
             </button>
             <button
               type="button"
               onClick={() => flip(100)}
-              className="min-h-[52px] cursor-pointer border-2 border-ink bg-card px-4 text-base font-extrabold"
+              className="min-h-[52px] cursor-pointer rounded-full border border-line bg-card px-5 text-base font-extrabold shadow-soft"
             >
               Flip 100
             </button>
             <button
               type="button"
               onClick={() => flip(1000)}
-              className="min-h-[52px] cursor-pointer border-2 border-ink bg-statplay px-4 text-base font-extrabold text-paper"
+              className="min-h-[52px] cursor-pointer rounded-full bg-gradient-to-br from-statplay to-statplay-deep px-5 text-base font-extrabold text-paper shadow-soft"
             >
               Flip 1,000
             </button>
@@ -104,7 +104,7 @@ export default function CoinExperiment({ onProgress }: InteractionProps) {
 
         {/* Flip grid (up to 100 of the latest run) */}
         <div
-          className="grid gap-[3px] border-2 border-ink bg-paper p-3.5"
+          className="grid gap-[3px] rounded-xl border border-line bg-paper p-3.5"
           style={{ gridTemplateColumns: 'repeat(25, minmax(0, 1fr))', minHeight: 60 }}
           role="img"
           aria-label={
@@ -116,7 +116,7 @@ export default function CoinExperiment({ onProgress }: InteractionProps) {
           {grid.map((v, i) => (
             <div
               key={i}
-              className={`aspect-square border border-ink ${v ? 'bg-statplay' : 'bg-card'}`}
+              className={`aspect-square rounded-[3px] border border-line ${v ? 'bg-statplay' : 'bg-card'}`}
             />
           ))}
         </div>
@@ -143,7 +143,7 @@ export default function CoinExperiment({ onProgress }: InteractionProps) {
                 const observed = (r.heads / r.n) * 100;
                 const offBy = Math.abs(r.heads / r.n - r.p) * 100;
                 return (
-                  <tr key={runs.length - i} className="border-b border-ink">
+                  <tr key={runs.length - i} className="border-b border-line">
                     <td className="p-2.5">#{runs.length - i}</td>
                     <td className="p-2.5 text-right">{r.n.toLocaleString('en-US')}</td>
                     <td className="p-2.5 text-right">{r.heads.toLocaleString('en-US')}</td>
@@ -163,7 +163,7 @@ export default function CoinExperiment({ onProgress }: InteractionProps) {
         </div>
       </section>
 
-      <section className="border-2 border-ink bg-card p-7">
+      <section className="panel p-7">
         <div className="eyebrow mb-2">04 · Observe — the big test</div>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
           <h2 className="flex-[1_1_360px] text-2xl font-extrabold">
@@ -172,7 +172,7 @@ export default function CoinExperiment({ onProgress }: InteractionProps) {
           <button
             type="button"
             onClick={runMany}
-            className="min-h-[52px] cursor-pointer border-2 border-ink bg-ink px-5 text-base font-extrabold text-paper"
+            className="min-h-[52px] cursor-pointer rounded-full bg-ink px-5 text-base font-extrabold text-paper shadow-soft"
           >
             Run 500 experiments
           </button>
@@ -198,7 +198,7 @@ export default function CoinExperiment({ onProgress }: InteractionProps) {
               >
                 <span className="font-mono text-[11px]">{hist ? c : ''}</span>
                 <div
-                  className={`box-border w-full border-2 border-ink transition-[height] duration-300 motion-reduce:transition-none ${
+                  className={`box-border w-full rounded-t-md transition-[height] duration-300 motion-reduce:transition-none ${
                     k >= 8 ? 'bg-detective' : 'bg-statplay'
                   }`}
                   style={{ height: `${heightPct}%` }}
@@ -216,7 +216,7 @@ export default function CoinExperiment({ onProgress }: InteractionProps) {
         </div>
         <p className="mt-1 text-center font-mono text-xs">heads out of 10</p>
 
-        <p className="mt-4 border-2 border-dashed border-ink bg-statplay-tint p-4 text-[17px] leading-relaxed">
+        <p className="mt-4 rounded-xl border border-statplay/30 bg-statplay-tint p-4 text-[17px] leading-relaxed">
           {hist
             ? `${eightPlus} of 500 fair-coin experiments (${((eightPlus / 500) * 100).toFixed(
                 1,

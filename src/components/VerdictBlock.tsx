@@ -19,7 +19,7 @@ export default function VerdictBlock({
   const feedback = selected?.feedback ?? question.explanation;
 
   return (
-    <section className="border-2 border-ink bg-card p-6">
+    <section className="panel p-6">
       <div className="eyebrow mb-2">05 · Understand — your verdict</div>
       <h2 className="mb-4 text-xl font-extrabold leading-tight">{question.prompt}</h2>
       <div className="flex flex-col gap-2.5">
@@ -27,15 +27,15 @@ export default function VerdictBlock({
           const active = o.id === selectedId;
           const correct = question.correctOptionIds.includes(o.id);
           const key = String.fromCharCode(65 + i); // A, B, C, ...
-          let bg = 'bg-card';
-          if (active) bg = correct ? 'bg-correct' : 'bg-wrong';
+          let bg = 'border-line bg-card hover:border-ink/40';
+          if (active) bg = correct ? 'border-transparent bg-correct' : 'border-transparent bg-wrong';
           return (
             <button
               key={o.id}
               type="button"
               aria-pressed={active}
               onClick={() => onSelect(o.id)}
-              className={`min-h-[52px] cursor-pointer border-2 border-ink px-3.5 py-3 text-left text-[15px] leading-snug text-ink ${bg}`}
+              className={`min-h-[52px] cursor-pointer rounded-xl border px-3.5 py-3 text-left text-[15px] leading-snug text-ink transition-colors ${bg}`}
             >
               <span className="font-mono font-semibold">{key}</span>&nbsp;&nbsp;{o.text}
             </button>
@@ -44,7 +44,7 @@ export default function VerdictBlock({
       </div>
       {selected && (
         <div
-          className={`mt-4 border-2 border-ink p-4 ${isCorrect ? 'bg-correct' : 'bg-detective-tint'}`}
+          className={`mt-4 rounded-xl border border-line p-4 ${isCorrect ? 'bg-correct' : 'bg-detective-tint'}`}
           role="status"
         >
           <div className="mb-1.5 text-base font-extrabold">

@@ -64,22 +64,19 @@ const JOURNEY_STOPS = [
     tag: 'STOP 1 · DETECTIVE',
     title: 'The school’s claim',
     body: 'A chart links hours studied to grades. How strong is the conclusion?',
-    accent: 'border-t-detective',
-    tagColor: 'text-detective-text',
+    tagColor: 'text-detective',
   },
   {
     tag: 'STOP 2 · STATPLAY',
     title: 'Bend the scatterplot',
     body: 'Add noise and outliers. Watch the correlation and fitted line move.',
-    accent: 'border-t-statplay',
-    tagColor: 'text-statplay',
+    tagColor: 'text-statplay-light',
   },
   {
     tag: 'STOP 3 · CAUSATION',
     title: 'Who studies longer?',
     body: 'Reveal motivation, sleep and tutoring. Then run a randomized trial.',
-    accent: 'border-t-causation',
-    tagColor: 'text-causation',
+    tagColor: 'text-causation-light',
   },
 ];
 
@@ -103,13 +100,13 @@ export default function Home() {
           <div className="flex flex-wrap gap-3">
             <Link
               to="/modules/average-trap"
-              className="border-2 border-ink bg-detective px-6 py-4 text-[17px] font-extrabold text-ink no-underline"
+              className="rounded-full bg-gradient-to-br from-detective to-detective-deep px-6 py-4 text-[17px] font-extrabold text-[#3a1c00] no-underline shadow-soft transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
             >
               Take the 3-minute case
             </Link>
             <Link
               to="/datajam"
-              className="border-2 border-ink bg-card px-6 py-4 text-[17px] font-bold text-ink no-underline"
+              className="rounded-full border border-line bg-card px-6 py-4 text-[17px] font-bold text-ink no-underline shadow-soft transition-transform hover:-translate-y-0.5 motion-reduce:transition-none"
             >
               I&rsquo;m on a DataJam team
             </Link>
@@ -119,11 +116,11 @@ export default function Home() {
       </Container>
 
       {/* How every exhibit works */}
-      <div className="border-y-2 border-ink bg-ink text-paper">
+      <div className="bg-gradient-to-r from-[#201c38] to-[#2d2550] text-paper">
         <Container className="flex flex-wrap items-center gap-x-10 gap-y-3 py-4 font-mono">
           <span className="text-[13px] text-detective">HOW EVERY EXHIBIT WORKS</span>
           {STEP_LABELS.map((label, i) => (
-            <span key={label} className="text-sm">
+            <span key={label} className="text-sm text-paper/85">
               {String(i + 1).padStart(2, '0')} {label}
             </span>
           ))}
@@ -167,48 +164,50 @@ export default function Home() {
 
       {/* Featured journey */}
       <Container className="py-14">
-        <div className="eyebrow mb-3 tracking-widest">
-          Featured journey · 25 min · Crosses all three labs
-        </div>
-        <h2 className="mb-8 text-4xl font-extrabold leading-tight sm:text-5xl">
-          Does studying longer actually improve grades?
-        </h2>
-        <div className="grid border-2 border-ink bg-card [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
-          {JOURNEY_STOPS.map((s) => (
-            <div key={s.tag} className={`border-r-2 border-r-ink border-t-8 p-6 ${s.accent}`}>
-              <div className={`font-mono text-xs font-semibold ${s.tagColor}`}>{s.tag}</div>
-              <h3 className="my-2 text-xl">{s.title}</h3>
-              <p className="m-0 text-[15px] leading-snug">{s.body}</p>
+        <div className="rounded-card bg-gradient-to-br from-[#201c38] to-[#2d2550] p-8 text-paper shadow-lift sm:p-10">
+          <div className="eyebrow mb-3 tracking-widest text-paper/70">
+            Featured journey · 25 min · Crosses all three labs
+          </div>
+          <h2 className="mb-8 text-4xl font-extrabold leading-tight sm:text-5xl">
+            Does studying longer actually improve grades?
+          </h2>
+          <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(220px,1fr))]">
+            {JOURNEY_STOPS.map((s) => (
+              <div key={s.tag} className="rounded-2xl border border-white/10 bg-white/[0.07] p-6">
+                <div className={`font-mono text-xs font-semibold ${s.tagColor}`}>{s.tag}</div>
+                <h3 className="my-2 text-xl font-bold">{s.title}</h3>
+                <p className="m-0 text-[15px] leading-snug text-paper/80">{s.body}</p>
+              </div>
+            ))}
+            <div className="rounded-2xl bg-gradient-to-br from-detective to-detective-deep p-6 text-[#3a1c00]">
+              <div className="font-mono text-xs font-semibold text-[#5a2e00]">FINAL CHALLENGE</div>
+              <h3 className="my-2 text-xl font-bold">Write the verdict</h3>
+              <p className="mb-3.5 text-[15px] leading-snug text-[#5a2e00]">
+                Design a study and state a conclusion you can defend.
+              </p>
+              <Link to="/journeys/studying-grades" className="font-bold text-[#3a1c00] underline">
+                Begin journey →
+              </Link>
             </div>
-          ))}
-          <div className="border-t-8 border-t-ink bg-ink p-6 text-paper">
-            <div className="font-mono text-xs font-semibold text-detective">FINAL CHALLENGE</div>
-            <h3 className="my-2 text-xl">Write the verdict</h3>
-            <p className="mb-3.5 text-[15px] leading-snug">
-              Design a study and state a conclusion you can defend.
-            </p>
-            <Link to="/journeys/studying-grades" className="font-bold text-paper">
-              Begin journey →
-            </Link>
           </div>
         </div>
       </Container>
 
       {/* DataJam CTA */}
       <Container className="pb-20 pt-4">
-        <div className="flex flex-wrap border-2 border-ink bg-card">
-          <div className="box-border flex-[1_1_340px] border-r-2 border-ink p-9">
+        <div className="flex flex-wrap overflow-hidden rounded-card border border-line bg-card shadow-card">
+          <div className="box-border flex-[1_1_340px] border-line p-9 sm:border-r">
             <div className="eyebrow mb-3 tracking-widest">For DataJam teams &amp; mentors</div>
             <h2 className="mb-3.5 text-3xl font-extrabold leading-tight sm:text-4xl">
               Stuck at a stage? There&rsquo;s an exhibit for it.
             </h2>
-            <p className="mb-5 text-base leading-relaxed">
+            <p className="mb-5 text-base leading-relaxed text-ink-soft">
               Every exhibit has its own link. Mentors can send one in seconds; students never need an
               account.
             </p>
             <Link
               to="/datajam"
-              className="inline-block bg-ink px-5 py-3.5 font-bold text-paper no-underline"
+              className="inline-block rounded-full bg-ink px-5 py-3.5 font-bold text-paper no-underline shadow-soft"
             >
               Open the Research Companion →
             </Link>
@@ -222,8 +221,8 @@ export default function Home() {
               'Draw conclusions',
               'Present findings',
             ].map((stage, i) => (
-              <div key={stage} className="border-b-2 border-r-2 border-ink p-6">
-                <div className="font-mono text-2xl font-semibold">
+              <div key={stage} className="border-b border-r border-line p-6">
+                <div className="font-mono text-2xl font-semibold text-detective-text">
                   {String(i + 1).padStart(2, '0')}
                 </div>
                 <div className="mt-2 font-bold">{stage}</div>

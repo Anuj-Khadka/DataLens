@@ -35,7 +35,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         Skip to content
       </a>
 
-      <header className="border-b-2 border-ink bg-card">
+      <header className="sticky top-0 z-30 border-b border-line bg-[#fffaf4]/85 backdrop-blur-md">
         <Container className="flex flex-wrap items-center gap-x-6 gap-y-3 py-4">
           <Logo />
           <nav aria-label="Primary" className="flex flex-1 flex-wrap gap-1">
@@ -51,7 +51,7 @@ export default function Layout({ children }: { children: ReactNode }) {
           </nav>
           <Link
             to="/modules/average-trap"
-            className="bg-ink px-5 py-3 text-[15px] font-bold text-paper no-underline"
+            className="rounded-full bg-ink px-5 py-3 text-[15px] font-bold text-paper no-underline shadow-soft"
           >
             Start an investigation →
           </Link>
@@ -62,7 +62,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      <footer className="border-t-2 border-ink bg-card">
+      <footer className="border-t border-line bg-card/70">
         <Container className="flex flex-wrap justify-between gap-4 py-8 text-sm">
           <span className="font-bold">DataLens · An open-source DataJam project</span>
           <span className="font-mono">

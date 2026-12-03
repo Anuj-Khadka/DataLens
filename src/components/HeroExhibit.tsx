@@ -23,8 +23,8 @@ export default function HeroExhibit() {
     : 'The “after” bar looks far taller. Before you believe it, check where the y-axis starts.';
 
   return (
-    <div className="flex-[1_1_480px] border-2 border-ink bg-card shadow-offset">
-      <div className="flex items-center justify-between border-b-2 border-ink bg-detective px-4 py-3">
+    <div className="flex-[1_1_480px] overflow-hidden rounded-card border border-line bg-card shadow-card">
+      <div className="flex items-center justify-between border-b border-line bg-gradient-to-br from-detective to-detective-deep px-4 py-3">
         <span className="font-mono text-[13px] font-semibold">EXHIBIT A · Try it now</span>
         <span className="font-mono text-xs">Fictional data</span>
       </div>
@@ -66,7 +66,7 @@ export default function HeroExhibit() {
           ))}
         </div>
 
-        <div className="mt-6 flex border-2 border-ink">
+        <div className="mt-6 flex overflow-hidden rounded-full border border-line">
           <button
             type="button"
             aria-pressed={!full}
@@ -81,7 +81,7 @@ export default function HeroExhibit() {
             type="button"
             aria-pressed={full}
             onClick={() => setFull(true)}
-            className={`min-h-[48px] flex-1 cursor-pointer border-l-2 border-ink text-[15px] font-bold ${
+            className={`min-h-[48px] flex-1 cursor-pointer border-l border-line text-[15px] font-bold ${
               full ? 'bg-ink text-paper' : 'bg-card text-ink'
             }`}
           >

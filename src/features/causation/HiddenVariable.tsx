@@ -52,12 +52,12 @@ export default function HiddenVariable({ onProgress }: InteractionProps) {
         : 'Pick an intervention. Changing the true cause changes the outcome; changing a bystander does not.';
 
   const toggleClasses = (on: boolean) =>
-    `min-h-[52px] cursor-pointer border-2 border-ink px-4 text-[15px] font-extrabold ${
-      on ? 'bg-ink text-paper' : 'bg-card text-ink'
+    `min-h-[52px] cursor-pointer rounded-full px-5 text-[15px] font-extrabold shadow-soft ${
+      on ? 'border border-transparent bg-ink text-paper' : 'border border-line bg-card text-ink'
     }`;
 
   return (
-    <section className="border-2 border-ink bg-card p-7">
+    <section className="panel p-7">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="eyebrow mb-2">03 · Experiment — draw the story</div>
@@ -66,8 +66,10 @@ export default function HiddenVariable({ onProgress }: InteractionProps) {
         <button
           type="button"
           onClick={toggleReveal}
-          className={`min-h-[52px] cursor-pointer border-2 border-ink px-5 text-base font-extrabold text-ink ${
-            revealed ? 'bg-card' : 'bg-detective'
+          className={`min-h-[52px] cursor-pointer rounded-full px-5 text-base font-extrabold shadow-soft ${
+            revealed
+              ? 'border border-line bg-card text-ink'
+              : 'bg-gradient-to-br from-detective to-detective-deep text-[#3a1c00]'
           }`}
         >
           {revealed ? 'Hide hidden variable' : 'Reveal the hidden variable'}
@@ -80,7 +82,7 @@ export default function HiddenVariable({ onProgress }: InteractionProps) {
           <p className="m-0 text-base leading-relaxed">
             Months with more ice cream sales really do see more drownings.
           </p>
-          <div className="mt-3 inline-block border-2 border-ink px-3 py-2 font-mono text-[15px] font-semibold">
+          <div className="mt-3 inline-block rounded-lg border border-line px-3 py-2 font-mono text-[15px] font-semibold shadow-soft">
             Correlation r = {R}
           </div>
         </div>
@@ -126,7 +128,7 @@ export default function HiddenVariable({ onProgress }: InteractionProps) {
       </div>
 
       {/* Causal diagram */}
-      <div className="relative border-2 border-ink bg-paper" style={{ height: 280 }}>
+      <div className="relative overflow-hidden rounded-xl border border-line bg-paper" style={{ height: 280 }}>
         <svg
           viewBox="0 0 800 280"
           preserveAspectRatio="none"
@@ -147,10 +149,10 @@ export default function HiddenVariable({ onProgress }: InteractionProps) {
           <line x1="400" y1="70" x2="520" y2="150" stroke="#0F7A4E" strokeWidth="4" opacity={revealed ? 1 : 0} />
           <line x1="540" y1="160" x2="600" y2="200" stroke="#0F7A4E" strokeWidth="4" opacity={revealed ? 1 : 0} />
         </svg>
-        <div className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap border-2 border-ink bg-card px-4 py-3 font-extrabold" style={{ left: '25%', top: 220 }}>
+        <div className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg border border-line bg-card px-4 py-3 font-extrabold shadow-soft" style={{ left: '25%', top: 220 }}>
           Ice cream sales
         </div>
-        <div className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap border-2 border-ink bg-card px-4 py-3 font-extrabold" style={{ left: '75%', top: 220 }}>
+        <div className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg border border-line bg-card px-4 py-3 font-extrabold shadow-soft" style={{ left: '75%', top: 220 }}>
           Drownings
         </div>
         <div className="absolute -translate-x-1/2 bg-paper px-1.5 font-mono text-[13px] font-semibold" style={{ left: '50%', top: 236 }}>
@@ -158,10 +160,10 @@ export default function HiddenVariable({ onProgress }: InteractionProps) {
         </div>
         {revealed && (
           <>
-            <div className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap border-[3px] border-ink bg-detective px-5 py-3.5 text-lg font-black" style={{ left: '50%', top: 56 }}>
+            <div className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-xl bg-gradient-to-br from-detective to-detective-deep px-5 py-3.5 text-lg font-black text-[#3a1c00] shadow-soft" style={{ left: '50%', top: 56 }}>
               HOT WEATHER
             </div>
-            <div className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap border-2 border-causation bg-card px-3 py-2 text-sm font-bold" style={{ left: '66%', top: 150 }}>
+            <div className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-lg border border-causation/50 bg-card px-3 py-2 text-sm font-bold shadow-soft" style={{ left: '66%', top: 150 }}>
               More swimming
             </div>
           </>
@@ -190,7 +192,7 @@ export default function HiddenVariable({ onProgress }: InteractionProps) {
             <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
               <span className="font-mono text-[11px]">{d}</span>
               <div
-                className="box-border w-full border-2 border-ink bg-causation transition-[height] duration-300 motion-reduce:transition-none"
+                className="box-border w-full rounded-t-md bg-causation transition-[height] duration-300 motion-reduce:transition-none"
                 style={{ height: `${Math.max(3, Math.round((d / MAX_D) * 85))}%` }}
               />
             </div>
@@ -204,12 +206,12 @@ export default function HiddenVariable({ onProgress }: InteractionProps) {
           ))}
         </div>
 
-        <div className="mt-4 grid border-2 border-ink [grid-template-columns:repeat(auto-fit,minmax(170px,1fr))]" aria-live="polite">
-          <div className="border-r-2 border-ink p-4">
+        <div className="mt-4 grid overflow-hidden rounded-xl border border-line [grid-template-columns:repeat(auto-fit,minmax(170px,1fr))]" aria-live="polite">
+          <div className="border-r border-line p-4">
             <div className="eyebrow">Drownings / year</div>
             <div className="headline text-4xl">{total}</div>
           </div>
-          <div className="border-r-2 border-ink p-4">
+          <div className="border-r border-line p-4">
             <div className="eyebrow">Change vs. no action</div>
             <div className="headline text-4xl">{change}</div>
           </div>
@@ -218,7 +220,7 @@ export default function HiddenVariable({ onProgress }: InteractionProps) {
             <div className="headline text-4xl">{iceLabel}</div>
           </div>
         </div>
-        <p className="mt-3.5 border-2 border-dashed border-ink bg-causation-tint p-4 text-base leading-relaxed">
+        <p className="mt-3.5 rounded-xl border border-causation/30 bg-causation-tint p-4 text-base leading-relaxed">
           {interveneNote}
         </p>
       </div>

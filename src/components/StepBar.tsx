@@ -7,7 +7,7 @@ import { STEP_LABELS } from '../content/types';
 export default function StepBar({ current }: { current: number }) {
   return (
     <ol
-      className="m-0 flex list-none flex-wrap border-b-2 border-l-2 border-r-2 border-ink bg-card p-0 font-mono text-[13px]"
+      className="m-0 flex list-none flex-wrap overflow-hidden rounded-card border border-line bg-card p-0 font-mono text-[13px] shadow-soft"
       aria-label="Progress through the six steps"
     >
       {STEP_LABELS.map((label, i) => {
@@ -17,8 +17,8 @@ export default function StepBar({ current }: { current: number }) {
           <li
             key={label}
             aria-current={i === current - 1 ? 'step' : undefined}
-            className={`flex-[1_1_120px] border-r border-ink px-3.5 py-3 font-semibold ${
-              filled ? 'bg-ink text-paper' : 'bg-card text-ink'
+            className={`flex-[1_1_120px] border-r border-line px-3.5 py-3 font-semibold ${
+              filled ? 'bg-ink text-paper' : 'bg-card text-ink-soft'
             }`}
           >
             {num} {label}

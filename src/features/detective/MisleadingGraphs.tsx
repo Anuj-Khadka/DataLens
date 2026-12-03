@@ -78,7 +78,7 @@ export default function MisleadingGraphs({ onProgress }: InteractionProps) {
   };
 
   return (
-    <section className="border-2 border-ink bg-card p-7">
+    <section className="panel p-7">
       <div className="eyebrow mb-2">03 · Experiment</div>
       <h2 className="mb-1.5 text-2xl font-extrabold">Pick a trick. Then look through the lens.</h2>
       <p className="mb-6 text-base">
@@ -88,7 +88,7 @@ export default function MisleadingGraphs({ onProgress }: InteractionProps) {
 
       {/* Case switcher */}
       <div
-        className="mb-6 flex flex-wrap border-2 border-ink"
+        className="mb-6 flex flex-wrap overflow-hidden rounded-xl border border-line"
         role="tablist"
         aria-label="Chart trick"
       >
@@ -100,7 +100,7 @@ export default function MisleadingGraphs({ onProgress }: InteractionProps) {
             aria-selected={c.id === caseId}
             onClick={() => switchCase(c.id)}
             className={`min-h-[48px] flex-1 cursor-pointer px-3 text-[15px] font-bold ${
-              i > 0 ? 'border-l-2 border-ink' : ''
+              i > 0 ? 'border-l border-line' : ''
             } ${c.id === caseId ? 'bg-ink text-paper' : 'bg-card text-ink'}`}
           >
             {c.tab}
@@ -109,14 +109,14 @@ export default function MisleadingGraphs({ onProgress }: InteractionProps) {
       </div>
 
       {/* Chart */}
-      <div className="border-2 border-ink p-5">
+      <div className="rounded-xl border border-line p-5">
         {caseId === 'truncated' && <TruncatedChart honest={honest} />}
         {caseId === 'stretched' && <StretchedChart honest={honest} />}
         {caseId === 'dual' && <DualChart honest={honest} />}
       </div>
 
       {/* As shown / Through the lens toggle */}
-      <div className="mt-6 flex border-2 border-ink">
+      <div className="mt-6 flex overflow-hidden rounded-full border border-line">
         <button
           type="button"
           aria-pressed={!honest}
@@ -131,7 +131,7 @@ export default function MisleadingGraphs({ onProgress }: InteractionProps) {
           type="button"
           aria-pressed={honest}
           onClick={() => setView(true)}
-          className={`min-h-[48px] flex-1 cursor-pointer border-l-2 border-ink text-[15px] font-bold ${
+          className={`min-h-[48px] flex-1 cursor-pointer border-l border-line text-[15px] font-bold ${
             honest ? 'bg-ink text-paper' : 'bg-card text-ink'
           }`}
         >
@@ -140,12 +140,12 @@ export default function MisleadingGraphs({ onProgress }: InteractionProps) {
       </div>
 
       {/* 04 Observe */}
-      <div className="mt-6 border-2 border-ink" aria-live="polite">
+      <div className="mt-6 overflow-hidden rounded-xl border border-line" aria-live="polite">
         <div className="bg-detective-tint p-[18px]">
           <div className="eyebrow">04 · Observe</div>
           <p className="mt-1 text-base leading-relaxed">{caption(caseId, honest)}</p>
         </div>
-        <div className="border-t-2 border-ink p-[18px]">
+        <div className="border-t border-line p-[18px]">
           <div className="eyebrow">The trick</div>
           <p className="mt-1 text-base leading-relaxed">{activeCase.trick}</p>
         </div>

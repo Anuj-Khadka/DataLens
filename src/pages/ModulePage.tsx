@@ -26,10 +26,10 @@ export default function ModulePage() {
   const env = ENVIRONMENTS[meta.environment];
   return (
     <div>
-      <div className={`border-b-2 border-ink ${env.band}`}>
+      <div className={env.band}>
         <Container className="py-12">
           <div className="mb-3.5 flex items-center gap-2.5">
-            <span className={`px-2.5 py-1.5 font-mono text-sm font-semibold ${env.chip}`}>
+            <span className={`rounded-lg px-2.5 py-1.5 font-mono text-sm font-semibold ${env.chip}`}>
               {meta.exhibitTag}
             </span>
             <span className="font-mono text-[13px] font-semibold">{env.label.toUpperCase()}</span>
@@ -38,16 +38,16 @@ export default function ModulePage() {
         </Container>
       </div>
       <Container className="py-14">
-        <div className="max-w-[640px] border-2 border-dashed border-ink bg-card p-8">
+        <div className="max-w-[640px] rounded-card border border-dashed border-line bg-card/70 p-8 shadow-soft">
           <div className="eyebrow mb-2">Exhibit in development</div>
           <p className="text-lg leading-relaxed">{meta.summary}</p>
-          <p className="mt-4 text-base leading-relaxed">
+          <p className="mt-4 text-base leading-relaxed text-ink-soft">
             This exhibit is being built. The interactive workspace and its feedback will appear here
             once it&rsquo;s ready.
           </p>
           <Link
             to={env.path}
-            className="mt-6 inline-block border-2 border-ink bg-card px-5 py-2.5 font-bold text-ink no-underline"
+            className="mt-6 inline-block rounded-full border border-line bg-card px-5 py-2.5 font-bold text-ink no-underline shadow-soft"
           >
             ← Back to {env.label}
           </Link>

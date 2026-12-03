@@ -14,7 +14,7 @@ function availableLinks(term: GlossaryTerm) {
 export default function Glossary() {
   return (
     <div>
-      <div className="border-b-2 border-ink bg-ink text-paper">
+      <div className="bg-gradient-to-br from-[#201c38] to-[#2d2550] text-paper">
         <Container className="py-12">
           <div className="eyebrow mb-3 text-paper/70">Reference</div>
           <h1 className="headline m-0 text-5xl sm:text-7xl">Glossary</h1>
@@ -37,7 +37,7 @@ export default function Glossary() {
               <section key={category} aria-labelledby={`cat-${category}`}>
                 <h2
                   id={`cat-${category}`}
-                  className="eyebrow mb-5 border-b-2 border-ink pb-2 text-sm"
+                  className="eyebrow mb-5 border-b border-line pb-2 text-sm"
                 >
                   {category}
                 </h2>
@@ -45,9 +45,9 @@ export default function Glossary() {
                   {terms.map((t) => {
                     const links = availableLinks(t);
                     return (
-                      <div key={t.term} className="border-2 border-ink bg-card p-5">
+                      <div key={t.term} className="panel p-5">
                         <dt className="text-xl font-extrabold">{t.term}</dt>
-                        <dd className="m-0 mt-2 text-[15px] leading-relaxed">{t.definition}</dd>
+                        <dd className="m-0 mt-2 text-[15px] leading-relaxed text-ink-soft">{t.definition}</dd>
                         {links.length > 0 && (
                           <div className="mt-4 flex flex-wrap items-center gap-2">
                             <span className="font-mono text-xs font-semibold uppercase text-ink/60">
@@ -57,7 +57,7 @@ export default function Glossary() {
                               <Link
                                 key={m.id}
                                 to={`/modules/${m.slug}`}
-                                className="border-2 border-ink bg-detective px-2 py-1 font-mono text-xs font-semibold text-ink no-underline"
+                                className="rounded-full bg-gradient-to-br from-detective to-detective-deep px-2.5 py-1 font-mono text-xs font-semibold text-[#3a1c00] no-underline shadow-soft"
                               >
                                 {m.exhibitTag} · {m.title}
                               </Link>

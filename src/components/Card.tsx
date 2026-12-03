@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-/** A white museum-signage card: 2px ink border, square corners. */
+/** A white card: rounded corners, soft hairline border and shadow. */
 export default function Card({
   children,
   className = '',
@@ -8,5 +8,5 @@ export default function Card({
   children: ReactNode;
   className?: string;
 }) {
-  return <div className={`border-2 border-ink bg-card ${className}`}>{children}</div>;
+  return <div className={`panel ${className}`}>{children}</div>;
 }

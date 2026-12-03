@@ -24,18 +24,14 @@ export default function LabCard({
   return (
     <Link
       to={env.path}
-      className="flex flex-col border-2 border-ink bg-card text-ink no-underline"
+      className="group flex flex-col overflow-hidden rounded-card border border-line bg-card text-ink no-underline shadow-card transition-transform duration-200 hover:-translate-y-1 motion-reduce:transition-none"
     >
-      <div
-        className={`flex h-[180px] items-center justify-center border-b-2 border-ink p-7 ${env.cardHeader}`}
-      >
-        {art}
-      </div>
+      <div className={`flex h-[180px] items-center justify-center p-7 ${env.cardHeader}`}>{art}</div>
       <div className="flex flex-1 flex-col gap-2.5 p-7">
         <div className={`font-mono text-[13px] font-semibold ${env.accentText}`}>{meta}</div>
         <h3 className="m-0 text-3xl font-extrabold">{env.label}</h3>
-        <p className="m-0 text-base leading-relaxed">{env.tagline}</p>
-        <div className="mt-auto pt-3 text-[15px] font-bold">{sample} →</div>
+        <p className="m-0 text-base leading-relaxed text-ink-soft">{env.tagline}</p>
+        <div className={`mt-auto pt-3 text-[15px] font-bold ${env.accentText}`}>{sample} →</div>
       </div>
     </Link>
   );
